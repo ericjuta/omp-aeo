@@ -1,0 +1,17 @@
+{
+  "is_synthetic": true,
+  "origin": "authored fixture payload; no CLI was executed",
+  "recipe_id": "parse-quoted-fixture",
+  "tool": "fixture.parse_csv",
+  "success": true,
+  "rows": [
+    [
+      "name",
+      "note"
+    ],
+    [
+      "Ada",
+      "hello, world"
+    ]
+  ]
+}

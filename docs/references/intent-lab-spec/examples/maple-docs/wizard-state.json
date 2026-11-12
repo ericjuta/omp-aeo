@@ -1,0 +1,30 @@
+{
+  "schema_version": "intent-lab.v1",
+  "record_type": "wizard_state",
+  "project_id": "maple-docs",
+  "stage": "handoff",
+  "confirmed_fields": [
+    "synthetic_example_selected"
+  ],
+  "assumptions": [
+    {
+      "field": "demand",
+      "value": null,
+      "basis": "unknown",
+      "evidence_refs": []
+    }
+  ],
+  "unknowns": [
+    "Real demand",
+    "Live visibility",
+    "Real developer completion"
+  ],
+  "next_question": null,
+  "updated_at": "2026-11-11T00:00:00Z",
+  "confirmed_values": {
+    "synthetic_example_selected": true
+  },
+  "answered_question_ids": [
+    "demo-choice"
+  ]
+}

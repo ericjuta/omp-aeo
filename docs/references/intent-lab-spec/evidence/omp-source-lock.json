@@ -1,0 +1,87 @@
+{
+  "repository": "can1357/oh-my-pi",
+  "release": "18.18.9",
+  "commit": "50da2d357039404a81d7c64622740ce13e4c54b4",
+  "status": "source_verified_not_runtime_qualified",
+  "inspected_on": "2026-11-11",
+  "files": [
+    {
+      "path": "docs/rpc.md",
+      "sha256": "f866059fc612b77465ff67ef3f226debd544cad1393e1a9671ed40567cf1fae9",
+      "bytes": 107474,
+      "url": "https://github.com/can1357/oh-my-pi/blob/50da2d357039404a81d7c64622740ce13e4c54b4/docs/rpc.md"
+    },
+    {
+      "path": "docs/cli-reference.md",
+      "sha256": "d55ddf656c2fafb07e50be0881364a08faec9c4eed236455e25ebb0da801d23e",
+      "bytes": 68054,
+      "url": "https://github.com/can1357/oh-my-pi/blob/50da2d357039404a81d7c64622740ce13e4c54b4/docs/cli-reference.md"
+    },
+    {
+      "path": "docs/skills.md",
+      "sha256": "2ca4e8423a504161aa41af072463c25414e485d7d09a201cc3d11f8abf8eddff",
+      "bytes": 19491,
+      "url": "https://github.com/can1357/oh-my-pi/blob/50da2d357039404a81d7c64622740ce13e4c54b4/docs/skills.md"
+    },
+    {
+      "path": "docs/settings.md",
+      "sha256": "610c06694b334fa1ae1a9d54bc665ad50c951a55e2c4742e8140e59c6369b567",
+      "bytes": 248589,
+      "url": "https://github.com/can1357/oh-my-pi/blob/50da2d357039404a81d7c64622740ce13e4c54b4/docs/settings.md"
+    },
+    {
+      "path": "docs/environment-variables.md",
+      "sha256": "0b55775c8e701d9d5f4476a29c0de3a76a740ef7c2da50820c0ec8b8fa434116",
+      "bytes": 154157,
+      "url": "https://github.com/can1357/oh-my-pi/blob/50da2d357039404a81d7c64622740ce13e4c54b4/docs/environment-variables.md"
+    },
+    {
+      "path": "docs/models.md",
+      "sha256": "3b90b41df440949d40a801a333a360900c54acb7e6e48403a0c0deec6c329520",
+      "bytes": 93247,
+      "url": "https://github.com/can1357/oh-my-pi/blob/50da2d357039404a81d7c64622740ce13e4c54b4/docs/models.md"
+    },
+    {
+      "path": "packages/coding-agent/package.json",
+      "sha256": "f75f8456498205306c5e4bd13c388088cbfe92f53126f412f6fc6d469a2fca6f",
+      "bytes": 15837,
+      "url": "https://github.com/can1357/oh-my-pi/blob/50da2d357039404a81d7c64622740ce13e4c54b4/packages/coding-agent/package.json"
+    },
+    {
+      "path": "packages/coding-agent/src/modes/rpc/rpc-mode.ts",
+      "sha256": "c351e57c5978b595a69ce79b50713afbca9906e0b0c3cdbe3b869774b2bc7ed0",
+      "bytes": 114059,
+      "url": "https://github.com/can1357/oh-my-pi/blob/50da2d357039404a81d7c64622740ce13e4c54b4/packages/coding-agent/src/modes/rpc/rpc-mode.ts"
+    },
+    {
+      "path": "packages/coding-agent/src/modes/rpc/rpc-types.ts",
+      "sha256": "24ca3fea4bd1e43b8ede1dc882b7cbd99745d320c4c32a8c0d2163ed86aff1f2",
+      "bytes": 36834,
+      "url": "https://github.com/can1357/oh-my-pi/blob/50da2d357039404a81d7c64622740ce13e4c54b4/packages/coding-agent/src/modes/rpc/rpc-types.ts"
+    },
+    {
+      "path": "packages/coding-agent/src/mcp/settings.ts",
+      "sha256": "045940ff689ca0656ab36c97814da9ffbf76de48eb0d8ed0ef65f3c251d96235",
+      "bytes": 1866,
+      "url": "https://github.com/can1357/oh-my-pi/blob/50da2d357039404a81d7c64622740ce13e4c54b4/packages/coding-agent/src/mcp/settings.ts"
+    },
+    {
+      "path": "packages/coding-agent/src/session/settings.ts",
+      "sha256": "c62c1ddb69c7369aa851ec9a1558b2413f87cfcea6d22fc2a9b9d93719c07ff6",
+      "bytes": 56102,
+      "url": "https://github.com/can1357/oh-my-pi/blob/50da2d357039404a81d7c64622740ce13e4c54b4/packages/coding-agent/src/session/settings.ts"
+    },
+    {
+      "path": "packages/coding-agent/src/telemetry-settings.ts",
+      "sha256": "7d6589e59c4979e720642df5cc0c843978f2dd8530713d388dfa9f54a19d45d5",
+      "bytes": 627,
+      "url": "https://github.com/can1357/oh-my-pi/blob/50da2d357039404a81d7c64622740ce13e4c54b4/packages/coding-agent/src/telemetry-settings.ts"
+    },
+    {
+      "path": "packages/coding-agent/src/config/settings.ts",
+      "sha256": "93f430dbf236bec57e4614a999f8c6f4818a962c89ebf5956c369aba3f335e6b",
+      "bytes": 188819,
+      "url": "https://github.com/can1357/oh-my-pi/blob/50da2d357039404a81d7c64622740ce13e4c54b4/packages/coding-agent/src/config/settings.ts"
+    }
+  ]
+}

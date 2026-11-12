@@ -1,0 +1,46 @@
+{
+  "schema_version": "intent-lab.v1",
+  "record_type": "project",
+  "project_id": "maple-docs",
+  "name": "Maple CSV synthetic demo",
+  "goal_mode": "publisher",
+  "project_type": "developer_tool",
+  "entity": {
+    "entity_id": "maple-csv",
+    "name": "Maple CSV",
+    "aliases": [],
+    "domains": [
+      "maple.example"
+    ]
+  },
+  "operator_objective": "Understand the route from an unbranded CSV task to supported documentation and a useful local result.",
+  "audience_job": "Parse a local CSV containing quoted commas or newlines without uploading it.",
+  "audience": "Developers handling a small local CSV import",
+  "locale": "en-GB",
+  "geography": null,
+  "desired_outcome": "Controlled fixture returns the expected structured rows; real developer completion remains unknown.",
+  "assumptions": [
+    {
+      "field": "demand",
+      "value": null,
+      "basis": "unknown",
+      "evidence_refs": []
+    }
+  ],
+  "data_provenance": "synthetic",
+  "destinations": [
+    {
+      "role": "docs",
+      "url": "https://maple.example/quickstart",
+      "source_ref": "maple-quickstart-v1"
+    }
+  ],
+  "privacy": {
+    "retain_raw_operator_transcript": false,
+    "export_policy": "review_required"
+  },
+  "adapter_refs": [
+    "fixture"
+  ],
+  "operator_role": null
+}

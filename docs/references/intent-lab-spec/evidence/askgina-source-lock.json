@@ -1,0 +1,172 @@
+{
+  "repository": "https://github.com/askgina/plugins",
+  "commit": "d42106bc4d2c23a5eb69bc44b473c255de04d2df",
+  "checked_at": "2026-11-11",
+  "method": "git clone --depth 1; verified HEAD with git ls-remote",
+  "license": "Apache-2.0",
+  "root_or_package_NOTICE_files": [],
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "4d2da3c7527be9a6127cca7805335cbe8a5f97fcc56c88f3be3b9360bd5db8da",
+      "bytes": 9156,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/LICENSE"
+    },
+    {
+      "path": "packages/evals/LICENSE",
+      "sha256": "4d2da3c7527be9a6127cca7805335cbe8a5f97fcc56c88f3be3b9360bd5db8da",
+      "bytes": 9156,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/LICENSE"
+    },
+    {
+      "path": "packages/evals/package.json",
+      "sha256": "f4f0519e422361d93d2e88177cc8ff961586403fa4f2c2535ccb95b2c2974042",
+      "bytes": 1185,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/package.json"
+    },
+    {
+      "path": "packages/evals/src/canonical-json.ts",
+      "sha256": "daffbd36c96ddffd5208e28c7b444e623af8f80cbdb910c8345d4d59002a2157",
+      "bytes": 1341,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/canonical-json.ts"
+    },
+    {
+      "path": "packages/evals/src/trial-journal.ts",
+      "sha256": "536b730910f54cd2a2bd640211081e38e990483b1ea16e47f51f9390a7b8048e",
+      "bytes": 35567,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/trial-journal.ts"
+    },
+    {
+      "path": "packages/evals/src/omp-transcript.ts",
+      "sha256": "0a098ea6c6606f912704b7e79b553d8861f6723fc65ae0c855f35894d1f81cbe",
+      "bytes": 16700,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/omp-transcript.ts"
+    },
+    {
+      "path": "packages/evals/src/load-observations.ts",
+      "sha256": "c0e2db969e21a23b8b5da72c0b54bf07d3c56865b0c9bd2559fc20a945cf3f48",
+      "bytes": 5757,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/load-observations.ts"
+    },
+    {
+      "path": "packages/evals/src/replay.ts",
+      "sha256": "0428890a756fb9399d41f5fe5497c86868d0952f8a2a4b6ef3eab9306af30b23",
+      "bytes": 11718,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/replay.ts"
+    },
+    {
+      "path": "packages/evals/src/configuration.ts",
+      "sha256": "a44902594f44e5eac46f49c5a26196d0eed28d3a474ba2aadb2ad9107f4684b3",
+      "bytes": 26510,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/configuration.ts"
+    },
+    {
+      "path": "packages/evals/src/profile-identity.ts",
+      "sha256": "8c6c54fb2049b68a304ea80ecfe0cdec167cb5635711fe3a97cecf4a73fc1d67",
+      "bytes": 4300,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/profile-identity.ts"
+    },
+    {
+      "path": "packages/evals/src/provider-evidence.ts",
+      "sha256": "7258fb96bebb65cd5241447e0ea0055796b846740bb4687b4ef305a3109c4131",
+      "bytes": 2763,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/provider-evidence.ts"
+    },
+    {
+      "path": "packages/evals/src/public-attempts.ts",
+      "sha256": "414fca26dff22fe769dab06237625737910f8e6ea62c77bc12c6b159eac5d10c",
+      "bytes": 12282,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/public-attempts.ts"
+    },
+    {
+      "path": "packages/evals/src/public-results.ts",
+      "sha256": "4d482b9d6a526cd6a45e7dc5f3a9626d88874559fc50058da1a5cf5b2f480e91",
+      "bytes": 18619,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/public-results.ts"
+    },
+    {
+      "path": "packages/evals/src/publication.ts",
+      "sha256": "e89aa83c88fd3a877dbc8866e87f0bacb906f8f5a7bf2c20174e16be8c31101e",
+      "bytes": 25383,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/publication.ts"
+    },
+    {
+      "path": "packages/evals/src/sanitize.ts",
+      "sha256": "48b49677da8c32a128c61aa02d009276f6249393d1970a570c927e781e2540d4",
+      "bytes": 18668,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/sanitize.ts"
+    },
+    {
+      "path": "packages/evals/src/omp-harness.ts",
+      "sha256": "8cd099a85853859b8248c1f5e99368db80620dbf346bb63cf6ed3a8c796a4482",
+      "bytes": 74030,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/omp-harness.ts"
+    },
+    {
+      "path": "packages/evals/src/local-harness-sandbox.ts",
+      "sha256": "500fd4dd441141b76e90fa2755dd6445b9ba11f4bbe4f70fa0b00ab1bd587031",
+      "bytes": 29387,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/local-harness-sandbox.ts"
+    },
+    {
+      "path": "packages/evals/src/grading.ts",
+      "sha256": "920fde4b4d7c08233b22bad9e32f4ac6651db0ff74cd21438bbc4fb935b53d44",
+      "bytes": 10300,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/grading.ts"
+    },
+    {
+      "path": "packages/evals/src/contracts.ts",
+      "sha256": "5ba092d8da329985d5738ef1b45e92e56904ab0cd74e48d836af2b0f0fe76c1a",
+      "bytes": 9919,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/contracts.ts"
+    },
+    {
+      "path": "packages/evals/src/live.ts",
+      "sha256": "693c03ec6752cada7500ca39d5a381639a22dcf58fc83707800cfb3f8b7fe350",
+      "bytes": 10988,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/live.ts"
+    },
+    {
+      "path": "packages/evals/src/execution/retry.ts",
+      "sha256": "81064908291fec7e3c947c46a06476399d44942d4f0108628f58d0d8b46056b1",
+      "bytes": 652,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/execution/retry.ts"
+    },
+    {
+      "path": "packages/contracts/src/eval-results.ts",
+      "sha256": "881e7f350dae651c1f01b17f8b0c58e1583f0d1969933fa71716ac77d0f2c581",
+      "bytes": 34654,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/contracts/src/eval-results.ts"
+    },
+    {
+      "path": "tools/docs/check.mjs",
+      "sha256": "836c04ac94c09b818925d7d9e176df505bf58df7109e183a87f4d83b84cbe5ff",
+      "bytes": 20667,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/tools/docs/check.mjs"
+    },
+    {
+      "path": "tools/docs/sweep/compare.mjs",
+      "sha256": "55caa15fa024b48f5090226e63e7babc1f98edb87ef0e6fb69044f277aedb9ef",
+      "bytes": 5007,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/tools/docs/sweep/compare.mjs"
+    },
+    {
+      "path": "tools/docs/sweep/rubric.json",
+      "sha256": "0a823cbcd066f52e9521f9444178c6e4068283df9138f539689f61fd5d7c636d",
+      "bytes": 1619,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/tools/docs/sweep/rubric.json"
+    },
+    {
+      "path": "ai_docs/release-docs-checklist.md",
+      "sha256": "914f2b9ecc6dfad4ff7c0f9f68e2e78b4a443baab19a65b557aa18085e19cc25",
+      "bytes": 12742,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/ai_docs/release-docs-checklist.md"
+    },
+    {
+      "path": ".agents/skills/wayfinder/SKILL.md",
+      "sha256": "fee6e1d0c50f0e736b4ef8a599060c959afae904c9a97d82c97f049fcc3aa0f1",
+      "bytes": 11908,
+      "url": "https://github.com/askgina/plugins/blob/d42106bc4d2c23a5eb69bc44b473c255de04d2df/.agents/skills/wayfinder/SKILL.md"
+    }
+  ]
+}

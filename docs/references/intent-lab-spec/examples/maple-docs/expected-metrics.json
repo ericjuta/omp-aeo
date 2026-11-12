@@ -1,0 +1,27 @@
+{
+  "planned_slots": 4,
+  "valid_answer": 2,
+  "valid_no_feature": 0,
+  "task_budget_exhausted": 1,
+  "technical_failures": 1,
+  "undispatched_or_canceled": 0,
+  "complete_capture_coverage": {
+    "numerator": 3,
+    "denominator": 4
+  },
+  "mention_among_valid_answers": {
+    "numerator": 1,
+    "denominator": 2
+  },
+  "mention_yield_planned": {
+    "numerator": 1,
+    "denominator": 4
+  },
+  "user_task_completion_among_healthy": {
+    "numerator": 2,
+    "denominator": 3
+  },
+  "observed_inference_cost_usd": 0,
+  "real_workflow_completion": "unknown",
+  "all_results_synthetic": true
+}

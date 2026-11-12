@@ -1,0 +1,1 @@
+{"schema_version": "intent-lab.v1", "record_type": "artifact_receipt", "artifact_id": "maple-recipe-result-v1", "kind": "recipe_result", "path": "recipe-result.json", "sha256": "7a70350c63d510c0a6b61e306f422719318590e3217f51f6d46092d9df2297ed", "media_type": "application/json", "captured_at": "2026-11-11T00:00:00Z", "confidentiality": "public_fixture", "is_synthetic": true}

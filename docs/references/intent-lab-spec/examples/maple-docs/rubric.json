@@ -1,0 +1,4 @@
+{
+  "rubric_id": "fixture-annotations-v1",
+  "description": "Synthetic labels for testing aggregation only, not calibrated semantic judgements."
+}

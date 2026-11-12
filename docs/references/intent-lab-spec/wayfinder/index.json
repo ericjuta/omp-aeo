@@ -1,0 +1,138 @@
+{
+  "map": "../WAYFINDER.md",
+  "updated_at": "2026-11-11",
+  "records": [
+    {
+      "id": "D01",
+      "title": "What does the product help someone accomplish?",
+      "path": "decisions/D01-product.md",
+      "type": "design",
+      "status": "resolved_for_specification",
+      "resolution_basis": "specification_recommendation",
+      "blocked_by": [],
+      "claimed_by": null,
+      "implementation_gate": "../execplans/02-wizard-and-compiler.md"
+    },
+    {
+      "id": "D02",
+      "title": "What should be extracted from Gina?",
+      "path": "decisions/D02-extraction.md",
+      "type": "design",
+      "status": "resolved_for_specification",
+      "resolution_basis": "specification_recommendation",
+      "blocked_by": [],
+      "claimed_by": null,
+      "implementation_gate": "../execplans/00-foundation-and-extraction.md"
+    },
+    {
+      "id": "D03",
+      "title": "What constitutes a defensible AEO result?",
+      "path": "decisions/D03-measurement.md",
+      "type": "design",
+      "status": "resolved_for_specification",
+      "resolution_basis": "specification_recommendation",
+      "blocked_by": [],
+      "claimed_by": null,
+      "implementation_gate": "../execplans/04-evidence-and-grading.md"
+    },
+    {
+      "id": "D04",
+      "title": "How should the wizard become executable?",
+      "path": "decisions/D04-wizard.md",
+      "type": "design",
+      "status": "resolved_for_specification",
+      "resolution_basis": "specification_recommendation",
+      "blocked_by": [],
+      "claimed_by": null,
+      "implementation_gate": "../execplans/02-wizard-and-compiler.md"
+    },
+    {
+      "id": "D05",
+      "title": "How should OMP run the measured subject?",
+      "path": "decisions/D05-worker.md",
+      "type": "design",
+      "status": "resolved_for_specification",
+      "resolution_basis": "specification_recommendation",
+      "blocked_by": [],
+      "claimed_by": null,
+      "implementation_gate": "../execplans/03-omp-worker.md"
+    },
+    {
+      "id": "D06",
+      "title": "What is the core data model?",
+      "path": "decisions/D06-contracts.md",
+      "type": "design",
+      "status": "resolved_for_specification",
+      "resolution_basis": "specification_recommendation",
+      "blocked_by": [],
+      "claimed_by": null,
+      "implementation_gate": "../execplans/01-contracts-and-replay.md"
+    },
+    {
+      "id": "D07",
+      "title": "How do we recognize useful completion?",
+      "path": "decisions/D07-outcomes.md",
+      "type": "design",
+      "status": "resolved_for_specification",
+      "resolution_basis": "specification_recommendation",
+      "blocked_by": [],
+      "claimed_by": null,
+      "implementation_gate": "../execplans/06-recipes-and-outcomes.md"
+    },
+    {
+      "id": "D08",
+      "title": "What should the first public release include?",
+      "path": "decisions/D08-release.md",
+      "type": "design",
+      "status": "resolved_for_specification",
+      "resolution_basis": "specification_recommendation",
+      "blocked_by": [],
+      "claimed_by": null,
+      "implementation_gate": "../execplans/07-experiments-and-release.md"
+    },
+    {
+      "id": "Q01",
+      "title": "Does the selected OMP executable satisfy the worker contract?",
+      "path": "decisions/Q01-runtime.md",
+      "type": "research",
+      "status": "open",
+      "resolution_basis": null,
+      "blocked_by": [],
+      "claimed_by": null,
+      "implementation_gate": "../execplans/03-omp-worker.md"
+    },
+    {
+      "id": "Q02",
+      "title": "Are the semantic judgements calibrated well enough for this pilot?",
+      "path": "decisions/Q02-calibration.md",
+      "type": "human_review",
+      "status": "open",
+      "resolution_basis": null,
+      "blocked_by": [],
+      "claimed_by": null,
+      "implementation_gate": "../execplans/04-evidence-and-grading.md"
+    },
+    {
+      "id": "Q03",
+      "title": "Which exact condition and spend scope should the first live pilot use?",
+      "path": "decisions/Q03-live-condition.md",
+      "type": "human_configuration",
+      "status": "open",
+      "resolution_basis": null,
+      "blocked_by": [],
+      "claimed_by": null,
+      "implementation_gate": "../execplans/07-experiments-and-release.md"
+    },
+    {
+      "id": "Q04",
+      "title": "What owner, public name and publication destination will be used?",
+      "path": "decisions/Q04-publication.md",
+      "type": "human_configuration",
+      "status": "open",
+      "resolution_basis": null,
+      "blocked_by": [],
+      "claimed_by": null,
+      "implementation_gate": "../execplans/07-experiments-and-release.md"
+    }
+  ]
+}

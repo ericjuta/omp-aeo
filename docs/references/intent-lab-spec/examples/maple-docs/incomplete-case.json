@@ -1,0 +1,10 @@
+{
+  "description": "Remove obs-3 from observations.jsonl: manifest still declares four slots, so completeness must fail. This is a patch recipe, not a valid run.",
+  "delete_observation_ids": [
+    "obs-3"
+  ],
+  "expected_error": "missing_slot_disposition",
+  "delete_slot_disposition_ids": [
+    "slot-652427a31bf591b38cb2196f6c9a031d04f568da76ee9b5309182b3977984847"
+  ]
+}

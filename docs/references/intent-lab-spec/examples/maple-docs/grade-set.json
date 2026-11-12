@@ -1,0 +1,18 @@
+{
+  "schema_version": "intent-lab.v1",
+  "record_type": "grade_set",
+  "grade_set_id": "grade-set-maple-fixture-001",
+  "experiment_id": "exp-a291d35e2d33089b371a0759d8eb171af732c00dba872a1ada644e8c25cab708",
+  "run_id": "run-maple-fixture-001",
+  "rubric_id": "fixture-annotations-v1",
+  "rubric_digest": "5115e1632f0aeb7488306505c20417a42d94df1d79d460cf07b940763369c677",
+  "selected_judgements": {
+    "obs-1": "judgement-1",
+    "obs-2": "judgement-2",
+    "obs-3": "judgement-3",
+    "obs-4": "judgement-4"
+  },
+  "state": "complete",
+  "created_at": "2026-11-11T00:00:03Z",
+  "parent_grade_set_id": null
+}
