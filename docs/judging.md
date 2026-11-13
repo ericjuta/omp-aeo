@@ -8,6 +8,9 @@ The discovery subject never sees the judge, its context, or its outputs. Judging
 starts after the observation run is sealed. The original experiment, answers,
 and grades remain unchanged.
 
+## Verified acceptance
+
+An authorized live proof judged one observation through the native role. The host reported `openrouter/cloudflare/clef` and $0.00093984, with no invalid responses or judge errors. Offline replay matched the sealed report digest. This verifies integration, not classification accuracy; human calibration remains pending. See the [acceptance log](implementation.md#authorized-live-judge-proof).
 ## Requirements and authorization
 
 - A source checkout with Bun and Python 3.

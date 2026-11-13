@@ -14,6 +14,12 @@ Verification: `bun run check` passed. `bun test` passed 182 tests, skipped one o
 
 Tests cover failed and malformed host results, low-confidence abstention, unknown usage, cancellation, duplicate-dispatch refusal, exact result coverage, base/plan/result/grade tampering and unchanged base replay. Receipts identify full supplied context, not model-extracted supporting passages. Actual served-model metadata and host cost estimates remain raw host evidence where supplied; routing, self-judge status and per-observation billing stay unknown. Human calibration and live judge compatibility are not established by these offline checks. See [judging](judging.md) for invocation and limits.
 
+### Authorized live judge proof
+
+After separate spending authorization, OMP judged one eligible observation from the sealed live run; the technical-failure observation retained its deterministic grade. The host reported `openrouter/cloudflare/clef`, one completed state, zero judge errors or invalid responses, and an estimated cost of $0.00093984. No subject was rerun. The bridge requested zero retries; internal provider retry behavior remains unknown.
+
+The successor is saved privately at `.intent-lab/grades/omp-live-proof-001/`. Offline replay matched report digest `019042eb131517f2c061629bd32f3041775a165e5047b09a312bb6cebd1eff43`. This establishes live integration and reproducible saved grading, not semantic accuracy, independent billing verification, or human calibration.
+
 ## Zero-context onboarding documentation (2026-11-13)
 
 Added `docs/README.md` and seven guides under `docs/onboarding/` for readers with no project history: keyless quickstart, concepts, personal projects, live-run safeguards, troubleshooting, contributing, and a release checklist. The root README links the entry point. Repository visibility remains unchanged.
