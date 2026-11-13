@@ -4,6 +4,10 @@ A private, evidence-bound toolkit for intent discovery and answer-engine experim
 
 **The default is offline and synthetic.** It does not measure your site's live visibility. Controlled OMP answers, provider API answers, manually captured consumer answers, and production outcomes remain separate evidence. No command publishes, installs global skills, or performs production writes.
 
+## New here?
+
+Start with the [documentation home](docs/README.md) and [keyless quickstart](docs/onboarding/quickstart.md). They explain the project without prior context, show expected results, and cover reports, your own project, optional live runs, troubleshooting, and contributing. The [onboarding and release checklist](docs/onboarding/checklist.md) separates available guidance from remaining public-release work. The repository remains private until explicitly published.
+
 ## First run — no keys
 
 Requires Bun 1.4.4. From this source checkout:
@@ -42,7 +46,7 @@ Use `/pause` to save and stop; rerun to resume. The repository-scoped OMP operat
 - Append-only attempt journals, exclusive writers, uncertainty-preserving recovery, offline replay and successor grading.
 - Resumable wizard, deterministic project compiler, four keyless examples.
 - Isolated pinned OMP RPC worker, neutral search/fetch tools, bounded capture and actual-runtime qualification procedures.
-- Manual consumer-capture import, Gemini Interactions/Search adapter, Brave Search and SSRF-aware bounded document retrieval.
+- Manual consumer-capture import, Gemini Interactions/Search adapter, Brave Search, keyless Exa public MCP search, and SSRF-aware bounded document retrieval.
 - Source receipts, citation offset conversion, deterministic and evidence-linked semantic grading, 24 proposed calibration cases.
 - Recipe predicates, direct-entry versus discovery evidence, independently replayable production-outcome imports and correction history.
 - Paired comparisons and explicit-review, allowlisted exports. No combined AEO score or inferred conversion funnel.

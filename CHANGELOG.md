@@ -1,5 +1,7 @@
 # Changelog
 
+- Add zero-context onboarding documentation: keyless quickstart, concepts, personal projects, live-run safeguards, troubleshooting, contributing, and a public-release checklist.
+
 - Add explicitly authorized inference-only OMP reservations with independent keyless Exa request caps; retain unknown aggregate billing and fail closed on unknown request counts.
 
 - Added bounded keyless Exa public MCP retrieval for controlled OMP experiments, with explicit frozen provider selection, raw receipts, and no paid fallback or retries.

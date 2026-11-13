@@ -4,7 +4,13 @@
 
 Imported `intent-lab-wayfinder-execplans.zip` into `docs/references/intent-lab-spec/`. All manifest entries passed SHA-256 verification; commit `50d62ab` preserves the 66-file archive. The archive remains unchanged. This log records implementation progress instead of rewriting the source specification's original unchecked plans.
 
-The user authorized autonomous implementation and local commits. No paid inference, public release, production mutation, messages to third parties, or personal skill installation was authorized or performed.
+The initial implementation authorized autonomous work and local commits, but not paid inference or publication. Later scoped live authorizations and private repository pushes are recorded below. They do not authorize a public release, production mutation, messages to third parties, or personal skill installation.
+
+## Zero-context onboarding documentation (2026-11-13)
+
+Added `docs/README.md` and seven guides under `docs/onboarding/` for readers with no project history: keyless quickstart, concepts, personal projects, live-run safeguards, troubleshooting, contributing, and a release checklist. The root README links the entry point. Repository visibility remains unchanged.
+
+Verification: `bun tools/smoke.ts` passed init, validation, freeze, run, replay, report, and reviewed export with zero paid requests. The fixture retained the documented metrics and matching replay digest. A local link check passed all 62 relative links across the root README, documentation home, and seven onboarding pages. This was an existing-checkout CLI check, not an independent newcomer or fresh-install acceptance test. No broad code suite or build was rerun for this documentation-only change.
 
 ## Plan delivery
 
