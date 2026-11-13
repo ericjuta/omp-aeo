@@ -66,7 +66,7 @@ export interface SearchHit {
   description: string | null;
 }
 export interface SearchResult {
-  provider: 'brave_web_search' | 'fixture';
+  provider: 'brave_web_search' | 'exa_public_mcp' | 'fixture';
   status: 'ok' | 'provider_error' | 'capture_error' | 'budget_exhausted' | 'canceled';
   results: SearchHit[];
   more_results_available: boolean | null;

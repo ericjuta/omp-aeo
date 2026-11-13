@@ -175,6 +175,12 @@ The provider uses only the documented Web Search endpoint. It does not invoke LL
 
 Fixture search uses the same `SearchProvider` interface without credentials or network. It always returns `provider=fixture` and `is_synthetic=true`. Do not install it into a live worker condition.
 
+## Keyless Exa public MCP
+
+Set the frozen OMP condition's `settings.search_provider` to `exa_public_mcp`. The controller uses `https://mcp.exa.ai/mcp?tools=web_search_exa`, the keyless public route used by pinned OMP. No Exa API key or Brave key is needed. The exact endpoint must appear in the authorization receipt.
+
+This route is rate-limited and has no paid API fallback or retries. It preserves bounded JSON/SSE response bytes and provider-ordered results. Counts are 1–10; nonzero offsets are rejected. Locale and safe-search controls are unavailable, not inherited from Brave. Search billing remains unknown in receipts rather than an invented invoice-grade zero. Inference still requires separate credentials and a frozen spend cap. Source retrieval retains the same public-address checks and isolated worker boundary.
+
 ## Secure source fetch
 
 ```ts

@@ -154,6 +154,9 @@ export async function loadProject(path: string): Promise<ProjectInputs> {
   for (const artifact of artifacts)
     if (sha256(await readBytes(await evidencePath(root, artifact.path))) !== artifact.sha256)
       throw new Error('Artifact digest mismatch');
+  for (const ref of experiment.budget.pricing_source_refs)
+    if (!sources.some((source) => source.source_id === ref))
+      throw new Error('Pricing source reference missing');
   for (const destination of project.destinations)
     if (destination.source_ref && !sources.some((row) => row.source_id === destination.source_ref))
       throw new Error('Destination source reference missing');

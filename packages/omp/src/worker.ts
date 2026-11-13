@@ -618,6 +618,7 @@ export async function executeOMP(input: ExecuteInput): Promise<ExecuteResult> {
             'thinking_level',
             'max_cost_usd',
             'max_attempt_cost_usd',
+            'search_provider',
             'search_country',
             'search_language',
             'search_safe_search',

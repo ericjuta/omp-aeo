@@ -51,6 +51,15 @@ const config = (): WizardConfig => ({
 });
 
 describe('deterministic project compiler', () => {
+  test('rejects unresolved pricing evidence before freezing', async () => {
+    const root = await temporary();
+    await saveCompiledProject(root, config());
+    const path = resolve(root, 'experiment.draft.json');
+    const draft = JSON.parse(await readFile(path, 'utf8'));
+    draft.budget.pricing_source_refs = ['missing-pricing-source'];
+    await writeFile(path, JSON.stringify(draft));
+    await expect(freezeProject(root)).rejects.toThrow('Pricing source reference missing');
+  });
   test('freezes exact normal and explicitly reduced denominators', () => {
     const target = compileProject(config());
     const quick = compileProject({ ...config(), quick: true });

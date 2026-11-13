@@ -1,4 +1,5 @@
 import { join, dirname, resolve } from 'node:path';
+import { createExaSearchProvider, EXA_MCP_ENDPOINT } from '../../collectors/src/exa.ts';
 import { mkdir } from 'node:fs/promises';
 import { canonicalJSON, digest, parseJSON, sha256 } from '../../core/src/contracts/json.ts';
 import { validateRecord } from '../../core/src/contracts/validate.ts';
@@ -182,7 +183,13 @@ export async function makeExecutors(
     if (!pin) throw new Error('OMP requires --runtime with a qualified pinned runtime');
     await authorizeDestinations([
       pin.provider?.endpoint ?? '',
-      'https://api.search.brave.com/res/v1/web/search',
+      ...exp.conditions
+        .filter((c) => c.adapter === 'omp_rpc')
+        .map((c) =>
+          c.settings.search_provider === 'exa_public_mcp'
+            ? EXA_MCP_ENDPOINT
+            : 'https://api.search.brave.com/res/v1/web/search',
+        ),
       'public_web',
     ]);
     const status = await doctorOMP(pin);
@@ -192,13 +199,15 @@ export async function makeExecutors(
         throw new Error('OMP runtime differs from frozen condition');
     executors.omp_rpc = async (c) => {
       const keyName = c.condition.credential_refs.brave_search;
+      const exa = c.condition.settings.search_provider === 'exa_public_mcp';
       if (
-        typeof c.condition.settings.search_country !== 'string' ||
-        typeof c.condition.settings.search_language !== 'string' ||
-        c.condition.settings.search_safe_search !== 'moderate'
+        !exa &&
+        (typeof c.condition.settings.search_country !== 'string' ||
+          typeof c.condition.settings.search_language !== 'string' ||
+          c.condition.settings.search_safe_search !== 'moderate')
       )
         throw new Error('Freeze explicit supported search locale and safe-search settings');
-      if (!keyName || !process.env[keyName]?.trim())
+      if (!exa && (!keyName || !process.env[keyName]?.trim()))
         throw new Error('Brave search credential missing');
       const requested = pin.provider?.maxRequests ?? 0;
       if (requested <= 0 || subject + requested > exp.budget.max_provider_requests_total)
@@ -206,16 +215,23 @@ export async function makeExecutors(
       subject += requested;
       const captured: CapturedArtifact[] = [];
       const sources: SourceReceipt[] = [];
-      const provider = createBraveSearchProvider({
-        credential: process.env[keyName]!,
-        country: c.condition.settings.search_country,
-        searchLanguage: c.condition.settings.search_language,
-        safeSearch: 'moderate',
-        maxRequests: exp.budget.max_search_requests,
-        maxResponseBytes: 2 * 1024 * 1024,
-        timeoutMs: 30000,
-        reserve,
-      });
+      const provider = exa
+        ? createExaSearchProvider({
+            maxRequests: exp.budget.max_search_requests,
+            maxResponseBytes: 2 * 1024 * 1024,
+            timeoutMs: 30000,
+            reserve,
+          })
+        : createBraveSearchProvider({
+            credential: process.env[keyName]!,
+            country: String(c.condition.settings.search_country),
+            searchLanguage: String(c.condition.settings.search_language),
+            safeSearch: 'moderate',
+            maxRequests: exp.budget.max_search_requests,
+            maxResponseBytes: 2 * 1024 * 1024,
+            timeoutMs: 30000,
+            reserve,
+          });
       const fetcher = createSecureFetcher({
         maxRequests: exp.budget.max_tool_calls_per_attempt * 6,
         maxResponseBytes: 512 * 1024,

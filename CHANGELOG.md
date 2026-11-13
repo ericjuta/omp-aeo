@@ -1,5 +1,7 @@
 # Changelog
 
+- Added bounded keyless Exa public MCP retrieval for controlled OMP experiments, with explicit frozen provider selection, raw receipts, and no paid fallback or retries.
+
 ## 0.1.0 — 2026-11-12 (source checkout; unpublished)
 
 - Import and preserve the verified 66-file Intent Lab reference specification.

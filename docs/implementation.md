@@ -52,3 +52,9 @@ The separate `operator-006/operator-qualification.json` proves skill discovery a
 - The 24 semantic calibration cases are proposed fixture labels, not human decisions. Human review and measured calibration remain prerequisites to public semantic accuracy claims.
 - Live Gemini/Brave/provider access and a real-domain pilot were not exercised. Offline adapter tests are not live-provider compatibility or real-site visibility measurements.
 - This is an unpublished source-checkout release. Publication, personal skill installation and external account setup remain separate authorized operations.
+
+## First live keyless-Exa compatibility smoke
+
+With explicit $1 authority, one `openai/gpt-4.1-mini` attempt completed through the isolated OMP worker: three inference requests, two keyless Exa MCP searches, public documentation retrieval, and a cited answer. The second planned prompt was skipped because aggregate search cost remained unknown; no paid retry was made. OpenRouter's read-only generation receipts report $0.0028032 total inference charges. Keyless Exa supplied no billing receipt; unknown search cost is not recorded as zero.
+
+This smoke did **not** pass end-to-end reporting/replay: its manually prepared pricing reference pointed to an artifact rather than the required source receipt. The original frozen inputs and journal are preserved unchanged in ignored private storage. Project loading now rejects missing pricing-source references before freezing or dispatch; all 11 project compiler tests pass, including the new regression, and type/dependency checks pass. A fresh measured experiment would need corrected source metadata and separate execution; none was dispatched to conceal this failure. The result establishes live search/inference compatibility, not a valid visibility measurement or a sealed replay proof.
