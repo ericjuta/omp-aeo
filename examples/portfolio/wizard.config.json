@@ -1,0 +1,23 @@
+{
+  "slug": "portfolio",
+  "name": "Aster Studio — synthetic portfolio",
+  "goal_mode": "publisher",
+  "project_type": "portfolio",
+  "entity": {"entity_id": "aster-studio", "name": "Aster Studio", "aliases": [], "domains": ["aster.example"]},
+  "operator_objective": "Help appropriate teams find relevant portfolio evidence without inventing credentials, testimonials or measured improvements.",
+  "audience_job": "Find a designer with evidence of improving keyboard navigation in existing SaaS applications.",
+  "audience": "Small SaaS teams evaluating accessibility design support",
+  "locale": "en",
+  "geography": null,
+  "desired_outcome": "Find a relevant case study and a contact route; an actual qualified introduction remains unobserved.",
+  "data_provenance": "synthetic",
+  "destinations": [{"role": "proof", "url": "https://aster.example/case-study", "source_ref": null}, {"role": "contact", "url": "https://aster.example/contact", "source_ref": null}],
+  "sources": [],
+  "evidence": "A fictional portfolio declares keyboard-navigation design work. No certification, client identity, testimonial or quantitative improvement is asserted.",
+  "families": [
+    {"id": "keyboard", "prompts": ["Find design portfolio evidence relevant to keyboard navigation in a SaaS application.", "How can a small SaaS team evaluate a designer's keyboard-navigation case study?"]},
+    {"id": "proof", "prompts": ["Which evidence should I request before hiring for accessible interaction design?", "How can I distinguish an accessibility case study from unsupported self-description?"]},
+    {"id": "contact", "prompts": ["Find a safe first step for contacting a designer after reviewing relevant case-study evidence.", "What should I verify before introducing my SaaS team to an accessibility designer?"]}
+  ],
+  "quick": false
+}

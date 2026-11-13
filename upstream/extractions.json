@@ -1,0 +1,36 @@
+{
+  "manifest_version": 1,
+  "repository": "https://github.com/askgina/plugins",
+  "commit": "d42106bc4d2c23a5eb69bc44b473c255de04d2df",
+  "retrieved_at": "2026-11-12",
+  "verification": "Exact raw GitHub response bytes compared against the committed handoff source-lock SHA-256 and byte count before adaptation. Both root and packages/evals licenses matched the same bytes.",
+  "license": "Apache-2.0",
+  "upstream_notice": "The pinned handoff source inventory records no root or package NOTICE files. upstream/NOTICE is this project's attribution and modification notice, not an invented upstream notice.",
+  "extractions": [
+    {
+      "source_path": "packages/evals/src/canonical-json.ts",
+      "source_url": "https://raw.githubusercontent.com/askgina/plugins/d42106bc4d2c23a5eb69bc44b473c255de04d2df/packages/evals/src/canonical-json.ts",
+      "source_sha256": "daffbd36c96ddffd5208e28c7b444e623af8f80cbdb910c8345d4d59002a2157",
+      "source_bytes": 1341,
+      "original_snapshot": "upstream/canonical-json.ts.txt",
+      "destination": "packages/core/src/contracts/json.ts",
+      "treatment": "adapt",
+      "adaptation_summary": "Retained SHA-256 byte hashing and recursive lexical object-key / ordered-array canonicalization. Replaced the permissive JSON.stringify replacer with a bounded strict JSON-domain serializer that does not invoke toJSON/getters, rejects unsupported objects, malformed Unicode, sparse arrays and cycles, and orders numeric-looking keys lexically. Added duplicate-key-safe ingestion with fatal UTF-8 decoding. Named the contract intent-lab-json-v1. Omitted unused exported streaming API; integrity file hashing uses native incremental SHA-256 independently.",
+      "retained_behaviors": ["sorted object keys", "ordered arrays", "SHA-256 exact bytes", "canonical object SHA-256"],
+      "retained_test_paths": ["packages/core/src/contracts/json.test.ts"],
+      "test_provenance": "New local regression tests for retained upstream behavior and required stricter semantics; no upstream test file was copied."
+    },
+    {
+      "source_path": "LICENSE",
+      "source_url": "https://raw.githubusercontent.com/askgina/plugins/d42106bc4d2c23a5eb69bc44b473c255de04d2df/LICENSE",
+      "source_sha256": "4d2da3c7527be9a6127cca7805335cbe8a5f97fcc56c88f3be3b9360bd5db8da",
+      "source_bytes": 9156,
+      "destination": "upstream/LICENSE",
+      "treatment": "copy_exact",
+      "adaptation_summary": "Unmodified upstream Apache-2.0 license and attribution. packages/evals/LICENSE was separately retrieved and hash-verified to be byte-identical.",
+      "retained_test_paths": []
+    }
+  ],
+  "independent_implementations": ["packages/core/src/contracts/validate.ts", "packages/core/src/integrity.ts", "packages/core/src/report.ts"],
+  "excluded": "No upstream journal, transcript, replay, adapter, grader, product-specific policy or runtime dependency is copied by this manifest. Other extractions require their own provenance entries."
+}

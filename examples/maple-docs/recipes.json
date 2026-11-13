@@ -1,0 +1,45 @@
+[
+  {
+    "schema_version": "intent-lab.v1",
+    "record_type": "recipe",
+    "recipe_id": "parse-quoted-fixture",
+    "project_id": "maple-docs",
+    "name": "Check exact parsed rows in the synthetic fixture",
+    "mode": "fixture",
+    "host": "fixture",
+    "requires_authorization": false,
+    "capability_refs": [
+      "local-quoted-csv"
+    ],
+    "allowed_tools": [
+      "fixture.parse_csv"
+    ],
+    "prerequisites": [
+      "Use only the synthetic fixture input"
+    ],
+    "steps": [
+      "Submit the recorded fixture input",
+      "Compare the returned rows with the predicate expectation"
+    ],
+    "success_predicate": {
+      "predicate_id": "rows-equal",
+      "version": 1,
+      "input": "name,note\nAda,\"hello, world\"\n",
+      "expected": [
+        [
+          "name",
+          "note"
+        ],
+        [
+          "Ada",
+          "hello, world"
+        ]
+      ]
+    },
+    "completion_evidence_kind": "fixture_result",
+    "input_schema": {
+      "type": "string",
+      "maxLength": 10000
+    }
+  }
+]

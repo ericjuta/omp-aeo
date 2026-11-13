@@ -1,0 +1,2474 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:intent-lab:schema:v1",
+  "title": "Intent Lab v1 draft interchange records",
+  "description": "Spec handoff. Cross-record semantics in specs/02-contracts.md are additionally required. Not all internal journal or provider events are modelled here.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/project"
+    },
+    {
+      "$ref": "#/$defs/intent_case"
+    },
+    {
+      "$ref": "#/$defs/source_receipt"
+    },
+    {
+      "$ref": "#/$defs/capability"
+    },
+    {
+      "$ref": "#/$defs/recipe"
+    },
+    {
+      "$ref": "#/$defs/experiment"
+    },
+    {
+      "$ref": "#/$defs/observation"
+    },
+    {
+      "$ref": "#/$defs/judgement"
+    },
+    {
+      "$ref": "#/$defs/outcome"
+    },
+    {
+      "$ref": "#/$defs/wizard_state"
+    },
+    {
+      "$ref": "#/$defs/slot_disposition"
+    },
+    {
+      "$ref": "#/$defs/artifact_receipt"
+    },
+    {
+      "$ref": "#/$defs/grade_set"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._:-]{0,160}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "json_value": {
+      "anyOf": [
+        {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/json_value"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/json_value"
+          }
+        }
+      ]
+    },
+    "assumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "value": {
+          "$ref": "#/$defs/json_value"
+        },
+        "basis": {
+          "enum": [
+            "operator_declared",
+            "inferred",
+            "unknown"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "field",
+        "value",
+        "basis",
+        "evidence_refs"
+      ]
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "entity_id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "hostname"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "entity_id",
+        "name",
+        "aliases",
+        "domains"
+      ]
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "intent-lab.v1"
+        },
+        "record_type": {
+          "const": "project"
+        },
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "goal_mode": {
+          "enum": [
+            "publisher",
+            "personal_research",
+            "benchmark"
+          ]
+        },
+        "project_type": {
+          "enum": [
+            "developer_tool",
+            "local_service",
+            "portfolio",
+            "product",
+            "docs",
+            "research",
+            "other"
+          ]
+        },
+        "entity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/entity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "operator_objective": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "audience_job": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "locale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "geography": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "desired_outcome": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assumption"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "data_provenance": {
+          "enum": [
+            "synthetic",
+            "operator_supplied",
+            "mixed"
+          ]
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "role": {
+                "enum": [
+                  "home",
+                  "docs",
+                  "contact",
+                  "signup",
+                  "proof",
+                  "other"
+                ]
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "source_ref": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "role",
+              "url",
+              "source_ref"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "privacy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "retain_raw_operator_transcript": {
+              "type": "boolean"
+            },
+            "export_policy": {
+              "const": "review_required"
+            }
+          },
+          "required": [
+            "retain_raw_operator_transcript",
+            "export_policy"
+          ]
+        },
+        "adapter_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "operator_role": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "project_id",
+        "name",
+        "goal_mode",
+        "project_type",
+        "entity",
+        "operator_objective",
+        "audience_job",
+        "audience",
+        "locale",
+        "geography",
+        "desired_outcome",
+        "assumptions",
+        "data_provenance",
+        "destinations",
+        "privacy",
+        "adapter_refs",
+        "operator_role"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "observed_consented",
+            "paraphrase",
+            "synthetic_hypothesis"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "demand_status": {
+          "enum": [
+            "observed",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "evidence_refs",
+        "demand_status"
+      ]
+    },
+    "intent_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "intent-lab.v1"
+        },
+        "record_type": {
+          "const": "intent_case"
+        },
+        "case_id": {
+          "$ref": "#/$defs/id"
+        },
+        "family_id": {
+          "$ref": "#/$defs/id"
+        },
+        "variant_id": {
+          "$ref": "#/$defs/id"
+        },
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "cohort": {
+          "enum": [
+            "task_first",
+            "brand_calibration",
+            "unsupported_control"
+          ]
+        },
+        "partition": {
+          "enum": [
+            "exploratory",
+            "development",
+            "holdout",
+            "control"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "capability_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "expected_fit": {
+          "enum": [
+            "supported",
+            "unsupported",
+            "conditional",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "case_id",
+        "family_id",
+        "variant_id",
+        "project_id",
+        "prompt",
+        "cohort",
+        "partition",
+        "provenance",
+        "constraints",
+        "capability_refs",
+        "expected_fit"
+      ]
+    },
+    "source_receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "intent-lab.v1"
+        },
+        "record_type": {
+          "const": "source_receipt"
+        },
+        "source_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "fixture_snapshot",
+            "public_document",
+            "private_document",
+            "consented_research",
+            "operator_pointer"
+          ]
+        },
+        "original_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "captured_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "capture_status": {
+          "enum": [
+            "available",
+            "denied",
+            "unavailable",
+            "not_captured"
+          ]
+        },
+        "snapshot_path": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "snapshot_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "public_export_eligible": {
+          "type": "boolean"
+        },
+        "data_provenance": {
+          "enum": [
+            "synthetic",
+            "observed",
+            "operator_supplied"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "source_id",
+        "kind",
+        "original_url",
+        "captured_at",
+        "capture_status",
+        "snapshot_path",
+        "snapshot_sha256",
+        "public_export_eligible",
+        "data_provenance"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "capture_status": {
+                "const": "available"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "snapshot_path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20000
+              },
+              "snapshot_sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "captured_at": {
+                "$ref": "#/$defs/timestamp"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "intent-lab.v1"
+        },
+        "record_type": {
+          "const": "capability"
+        },
+        "capability_id": {
+          "$ref": "#/$defs/id"
+        },
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "entity_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "host": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "mode": {
+          "enum": [
+            "read_only",
+            "write",
+            "manual",
+            "none"
+          ]
+        },
+        "evidence_status": {
+          "enum": [
+            "declared",
+            "evidenced",
+            "unknown",
+            "contradicted"
+          ]
+        },
+        "evidence_scope": {
+          "enum": [
+            "fixture",
+            "public",
+            "private"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valid_until": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "capability_id",
+        "project_id",
+        "entity_id",
+        "claim",
+        "host",
+        "mode",
+        "evidence_status",
+        "evidence_scope",
+        "source_refs",
+        "limitations",
+        "valid_from",
+        "valid_until"
+      ]
+    },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "intent-lab.v1"
+        },
+        "record_type": {
+          "const": "recipe"
+        },
+        "recipe_id": {
+          "$ref": "#/$defs/id"
+        },
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "mode": {
+          "enum": [
+            "fixture",
+            "read_only",
+            "manual",
+            "live_write"
+          ]
+        },
+        "host": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "requires_authorization": {
+          "type": "boolean"
+        },
+        "capability_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "allowed_tools": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "success_predicate": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "predicate_id": {
+              "$ref": "#/$defs/id"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000000
+            },
+            "input": {
+              "$ref": "#/$defs/json_value"
+            },
+            "expected": {
+              "$ref": "#/$defs/json_value"
+            }
+          },
+          "required": [
+            "predicate_id",
+            "version",
+            "input",
+            "expected"
+          ]
+        },
+        "completion_evidence_kind": {
+          "enum": [
+            "fixture_result",
+            "server_predicate",
+            "instrumented_host",
+            "participant_report",
+            "unobserved"
+          ]
+        },
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/json_value"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "recipe_id",
+        "project_id",
+        "name",
+        "mode",
+        "host",
+        "requires_authorization",
+        "capability_refs",
+        "allowed_tools",
+        "prerequisites",
+        "steps",
+        "success_predicate",
+        "completion_evidence_kind",
+        "input_schema"
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "condition_id": {
+          "$ref": "#/$defs/id"
+        },
+        "lane": {
+          "enum": [
+            "content_recipe",
+            "controlled_discovery",
+            "external_observation"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "fixture",
+            "live",
+            "manual"
+          ]
+        },
+        "surface": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "adapter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "adapter_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "retrieval_mode": {
+          "enum": [
+            "fixture",
+            "live_web",
+            "direct_entry",
+            "provider_grounding",
+            "manual_capture"
+          ]
+        },
+        "configuration_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "qualification": {
+          "enum": [
+            "fixture_only",
+            "source_verified",
+            "runtime_qualified",
+            "unqualified"
+          ]
+        },
+        "settings": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/json_value"
+          }
+        },
+        "credential_refs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          }
+        }
+      },
+      "required": [
+        "condition_id",
+        "lane",
+        "mode",
+        "surface",
+        "adapter",
+        "adapter_version",
+        "provider",
+        "model",
+        "locale",
+        "retrieval_mode",
+        "configuration_digest",
+        "qualification",
+        "settings",
+        "credential_refs"
+      ]
+    },
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "slot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "case_id": {
+          "$ref": "#/$defs/id"
+        },
+        "variant_id": {
+          "$ref": "#/$defs/id"
+        },
+        "condition_id": {
+          "$ref": "#/$defs/id"
+        },
+        "repetition": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "slot_id",
+        "case_id",
+        "variant_id",
+        "condition_id",
+        "repetition"
+      ]
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "const": "USD"
+        },
+        "max_total_cost": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cost_limit_kind": {
+          "enum": [
+            "fixture_zero",
+            "provider_cap",
+            "controller_dispatch_cap",
+            "unknown"
+          ]
+        },
+        "max_total_attempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000000
+        },
+        "max_concurrency": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "max_wall_time_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 86400000
+        },
+        "max_tool_calls_per_attempt": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "max_input_tokens_per_attempt": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_output_tokens_per_attempt": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "authorization_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_provider_requests_total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "max_search_requests": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "max_judge_calls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "pricing_source_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "currency",
+        "max_total_cost",
+        "cost_limit_kind",
+        "max_total_attempts",
+        "max_concurrency",
+        "max_wall_time_ms",
+        "max_tool_calls_per_attempt",
+        "max_input_tokens_per_attempt",
+        "max_output_tokens_per_attempt",
+        "authorization_ref",
+        "max_provider_requests_total",
+        "max_search_requests",
+        "max_judge_calls",
+        "pricing_source_refs"
+      ]
+    },
+    "experiment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "intent-lab.v1"
+        },
+        "record_type": {
+          "const": "experiment"
+        },
+        "experiment_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "state": {
+          "enum": [
+            "draft",
+            "frozen"
+          ]
+        },
+        "frozen_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "input_digests": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/slot"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "budget": {
+          "$ref": "#/$defs/budget"
+        },
+        "retry_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_attempts_per_slot": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "selection": {
+              "enum": [
+                "single_attempt",
+                "first_technically_valid"
+              ]
+            }
+          },
+          "required": [
+            "max_attempts_per_slot",
+            "selection"
+          ]
+        },
+        "parent_experiment_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manifest_digest": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "data_provenance": {
+          "enum": [
+            "synthetic",
+            "operator_supplied",
+            "mixed"
+          ]
+        },
+        "grader": {
+          "$ref": "#/$defs/grader_config"
+        },
+        "outcome_specs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/outcome_spec"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "experiment_id",
+        "project_id",
+        "state",
+        "frozen_at",
+        "input_digests",
+        "conditions",
+        "slots",
+        "budget",
+        "retry_policy",
+        "parent_experiment_id",
+        "manifest_digest",
+        "data_provenance",
+        "grader",
+        "outcome_specs"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "frozen"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "experiment_id": {
+                "$ref": "#/$defs/id"
+              },
+              "frozen_at": {
+                "$ref": "#/$defs/timestamp"
+              },
+              "manifest_digest": {
+                "$ref": "#/$defs/sha256"
+              },
+              "input_digests": {
+                "type": "object",
+                "minProperties": 1
+              },
+              "conditions": {
+                "type": "array",
+                "minItems": 1
+              },
+              "slots": {
+                "type": "array",
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/id"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "span_start": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "span_end": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "offset_unit": {
+          "enum": [
+            "unicode_codepoint",
+            "utf8_byte",
+            "utf16_codeunit"
+          ]
+        }
+      },
+      "required": [
+        "source_id",
+        "url",
+        "span_start",
+        "span_end",
+        "offset_unit"
+      ]
+    },
+    "answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/citation"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "text",
+        "sha256",
+        "citations"
+      ]
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "input_tokens": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "provider_requests": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "search_requests": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observed_total_cost": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "estimated_total_cost": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currency": {
+          "const": "USD"
+        },
+        "pricing_source_ref": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "input_tokens",
+        "output_tokens",
+        "provider_requests",
+        "search_requests",
+        "observed_total_cost",
+        "estimated_total_cost",
+        "currency",
+        "pricing_source_ref"
+      ]
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "intent-lab.v1"
+        },
+        "record_type": {
+          "const": "observation"
+        },
+        "observation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "experiment_id": {
+          "$ref": "#/$defs/id"
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "slot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "attempt_id": {
+          "$ref": "#/$defs/id"
+        },
+        "attempt_index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "surface": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "status": {
+          "enum": [
+            "valid_answer",
+            "valid_no_feature",
+            "task_budget_exhausted",
+            "provider_error",
+            "capture_error",
+            "runner_error",
+            "canceled"
+          ]
+        },
+        "started_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "finished_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "capture_complete": {
+          "type": "boolean"
+        },
+        "answer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/answer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receipt_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "usage": {
+          "$ref": "#/$defs/usage"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "class": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20000
+                },
+                "code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20000
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20000
+                }
+              },
+              "required": [
+                "class",
+                "code",
+                "message"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_synthetic": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "observation_id",
+        "experiment_id",
+        "run_id",
+        "slot_id",
+        "attempt_id",
+        "attempt_index",
+        "surface",
+        "status",
+        "started_at",
+        "finished_at",
+        "capture_complete",
+        "answer",
+        "receipt_refs",
+        "usage",
+        "error",
+        "is_synthetic"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "valid_answer"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "answer": {
+                "$ref": "#/$defs/answer"
+              },
+              "capture_complete": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "valid_no_feature"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "capture_complete": {
+                "const": true
+              },
+              "answer": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "verdict": {
+          "enum": [
+            "pass",
+            "fail",
+            "inconclusive",
+            "not_applicable"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "verdict",
+        "reason",
+        "evidence_refs"
+      ]
+    },
+    "judgement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "intent-lab.v1"
+        },
+        "record_type": {
+          "const": "judgement"
+        },
+        "judgement_id": {
+          "$ref": "#/$defs/id"
+        },
+        "observation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "rubric_id": {
+          "$ref": "#/$defs/id"
+        },
+        "rubric_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "input_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "kind": {
+          "enum": [
+            "deterministic",
+            "human",
+            "model",
+            "fixture_annotation"
+          ]
+        },
+        "judge": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "provider": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20000
+                },
+                "model": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20000
+                },
+                "configuration_digest": {
+                  "$ref": "#/$defs/sha256"
+                }
+              },
+              "required": [
+                "provider",
+                "model",
+                "configuration_digest"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calibration_version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dimensions": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "entity_mentioned": {
+              "$ref": "#/$defs/dimension"
+            },
+            "entity_cited": {
+              "$ref": "#/$defs/dimension"
+            },
+            "entity_recommended": {
+              "$ref": "#/$defs/dimension"
+            },
+            "claim_supported": {
+              "$ref": "#/$defs/dimension"
+            },
+            "useful_next_step": {
+              "$ref": "#/$defs/dimension"
+            },
+            "recipe_completed": {
+              "$ref": "#/$defs/dimension"
+            },
+            "user_task_satisfied": {
+              "$ref": "#/$defs/dimension"
+            }
+          },
+          "required": [
+            "entity_mentioned",
+            "entity_cited",
+            "entity_recommended",
+            "claim_supported",
+            "useful_next_step",
+            "recipe_completed",
+            "user_task_satisfied"
+          ],
+          "minProperties": 1
+        },
+        "is_synthetic": {
+          "type": "boolean"
+        },
+        "usage": {
+          "$ref": "#/$defs/usage"
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "judgement_id",
+        "observation_id",
+        "rubric_id",
+        "rubric_digest",
+        "input_digest",
+        "kind",
+        "judge",
+        "calibration_version",
+        "dimensions",
+        "is_synthetic",
+        "usage"
+      ]
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "intent-lab.v1"
+        },
+        "record_type": {
+          "const": "outcome"
+        },
+        "outcome_id": {
+          "$ref": "#/$defs/id"
+        },
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "intent_family_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recipe_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dedupe_key": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "actor_key": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event_time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcome_type": {
+          "enum": [
+            "first_valid_read",
+            "qualified_enquiry",
+            "signup_verified",
+            "recipe_completed",
+            "first_workflow_complete"
+          ]
+        },
+        "predicate_id": {
+          "$ref": "#/$defs/id"
+        },
+        "predicate_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000000
+        },
+        "result": {
+          "enum": [
+            "succeeded",
+            "failed",
+            "unknown"
+          ]
+        },
+        "evidence_kind": {
+          "enum": [
+            "fixture_result",
+            "server_predicate",
+            "instrumented_host",
+            "participant_report",
+            "unobserved",
+            "operator_report"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "attribution": {
+          "enum": [
+            "observed",
+            "inferred",
+            "unknown"
+          ]
+        },
+        "attribution_basis": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_synthetic": {
+          "type": "boolean"
+        },
+        "host": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eligible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eligibility_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "condition_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "variant_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supersedes_outcome_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "correction_reason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "outcome_id",
+        "project_id",
+        "intent_family_id",
+        "recipe_id",
+        "event_id",
+        "dedupe_key",
+        "actor_key",
+        "event_time",
+        "outcome_type",
+        "predicate_id",
+        "predicate_version",
+        "result",
+        "evidence_kind",
+        "evidence_refs",
+        "attribution",
+        "attribution_basis",
+        "is_synthetic",
+        "host",
+        "eligible",
+        "eligibility_reason",
+        "condition_id",
+        "variant_id",
+        "supersedes_outcome_id",
+        "correction_reason"
+      ]
+    },
+    "wizard_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "intent-lab.v1"
+        },
+        "record_type": {
+          "const": "wizard_state"
+        },
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "stage": {
+          "enum": [
+            "scope",
+            "audience",
+            "evidence",
+            "outcome",
+            "protocol",
+            "review",
+            "handoff",
+            "paused"
+          ]
+        },
+        "confirmed_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assumption"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "next_question": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "updated_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "confirmed_values": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/json_value"
+          }
+        },
+        "answered_question_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "project_id",
+        "stage",
+        "confirmed_fields",
+        "assumptions",
+        "unknowns",
+        "next_question",
+        "updated_at",
+        "confirmed_values",
+        "answered_question_ids"
+      ]
+    },
+    "grader_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "deterministic",
+            "model",
+            "human",
+            "fixture_annotation"
+          ]
+        },
+        "rubric_id": {
+          "$ref": "#/$defs/id"
+        },
+        "rubric_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "entity_mentioned",
+              "entity_cited",
+              "entity_recommended",
+              "claim_supported",
+              "useful_next_step",
+              "recipe_completed",
+              "user_task_satisfied"
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 7,
+          "maxItems": 7
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "configuration_digest": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "mode",
+        "rubric_id",
+        "rubric_digest",
+        "dimensions",
+        "provider",
+        "model",
+        "configuration_digest"
+      ]
+    },
+    "outcome_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "outcome_type": {
+          "enum": [
+            "first_valid_read",
+            "qualified_enquiry",
+            "signup_verified",
+            "recipe_completed",
+            "first_workflow_complete"
+          ]
+        },
+        "predicate_id": {
+          "$ref": "#/$defs/id"
+        },
+        "predicate_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000000
+        },
+        "recipe_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "witness": {
+          "enum": [
+            "fixture_result",
+            "server_predicate",
+            "instrumented_host",
+            "participant_report",
+            "unobserved",
+            "operator_report"
+          ]
+        }
+      },
+      "required": [
+        "outcome_type",
+        "predicate_id",
+        "predicate_version",
+        "recipe_id",
+        "witness"
+      ]
+    },
+    "slot_disposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "intent-lab.v1"
+        },
+        "record_type": {
+          "const": "slot_disposition"
+        },
+        "experiment_id": {
+          "$ref": "#/$defs/id"
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "slot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "attempt_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "selected_observation_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "valid_answer",
+            "valid_no_feature",
+            "task_budget_exhausted",
+            "provider_error",
+            "capture_error",
+            "runner_error",
+            "skipped_budget",
+            "canceled"
+          ]
+        },
+        "closed_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "experiment_id",
+        "run_id",
+        "slot_id",
+        "attempt_ids",
+        "selected_observation_id",
+        "status",
+        "closed_at",
+        "reason"
+      ]
+    },
+    "artifact_receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "intent-lab.v1"
+        },
+        "record_type": {
+          "const": "artifact_receipt"
+        },
+        "artifact_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "raw_rpc",
+            "startup_inventory",
+            "tool_result",
+            "answer_capture",
+            "usage_receipt",
+            "manual_capture",
+            "production_event",
+            "recipe_result",
+            "authorization",
+            "qualification"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "media_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "captured_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "confidentiality": {
+          "enum": [
+            "private",
+            "public_fixture",
+            "approved_export"
+          ]
+        },
+        "is_synthetic": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "artifact_id",
+        "kind",
+        "path",
+        "sha256",
+        "media_type",
+        "captured_at",
+        "confidentiality",
+        "is_synthetic"
+      ]
+    },
+    "grade_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "intent-lab.v1"
+        },
+        "record_type": {
+          "const": "grade_set"
+        },
+        "grade_set_id": {
+          "$ref": "#/$defs/id"
+        },
+        "experiment_id": {
+          "$ref": "#/$defs/id"
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "rubric_id": {
+          "$ref": "#/$defs/id"
+        },
+        "rubric_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "selected_judgements": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "state": {
+          "enum": [
+            "partial",
+            "complete"
+          ]
+        },
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "parent_grade_set_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "record_type",
+        "grade_set_id",
+        "experiment_id",
+        "run_id",
+        "rubric_id",
+        "rubric_digest",
+        "selected_judgements",
+        "state",
+        "created_at",
+        "parent_grade_set_id"
+      ]
+    }
+  }
+}

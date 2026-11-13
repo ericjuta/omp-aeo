@@ -1,0 +1,26 @@
+{
+  "name": "intent-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "intent-lab": "bun packages/cli/src/index.ts",
+    "check": "tsc --noEmit && bun tools/check-boundaries.ts",
+    "test": "bun test",
+    "build": "bun build packages/cli/src/index.ts --target=bun --outdir=dist",
+    "generate:types": "bun tools/generate-types.ts"
+  },
+  "dependencies": {
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.11",
+    "typescript": "5.9.3",
+    "json-schema-to-typescript": "15.0.4"
+  }
+}

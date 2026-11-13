@@ -1,0 +1,54 @@
+# Implementation and acceptance log
+
+## Scope and authority
+
+Imported `intent-lab-wayfinder-execplans.zip` into `docs/references/intent-lab-spec/`. All manifest entries passed SHA-256 verification; commit `50d62ab` preserves the 66-file archive. The archive remains unchanged. This log records implementation progress instead of rewriting the source specification's original unchecked plans.
+
+The user authorized autonomous implementation and local commits. No paid inference, public release, production mutation, messages to third parties, or personal skill installation was authorized or performed.
+
+## Plan delivery
+
+| ExecPlan                 | Implemented surface                                                                                                      | Evidence                                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| 00 Foundation            | Bun workspace, package boundaries, Apache provenance, canonical JSON, strict schema                                      | Type/boundary checks; canonical and schema behavioral tests                                |
+| 01 Contracts/replay      | Frozen inputs, exact slot accounting, writer leases, hash-chained journal, source seals, recovery, replay                | Controller tests; real source-CLI Maple workflow                                           |
+| 02 Wizard/compiler       | Repository operator skill, resumable checkpoints, compiler, named/brandless examples                                     | Wizard/compiler tests; local-service, portfolio and brandless CLI runs                     |
+| 03 OMP worker            | Digest-pinned executable/image, isolated cold subject, neutral tools, RPC capture, budget/cancel handling, qualification | Protocol checks and actual-runtime qualification artifacts described below                 |
+| 04 Evidence/grading      | Source receipts, offsets, complete content sweeps, deterministic/semantic grading, calibration gate                      | Evidence/content/grading tests; 24 proposed calibration cases                              |
+| 05 External observations | Original-byte manual import, Gemini wire replay/live adapter, Brave search, SSRF-aware fetch                             | Collector tests with Unicode, faults, redirects and budgets; manual import controller test |
+| 06 Recipes/outcomes      | Structured predicates, distinct discovered/direct-entry paths, attributed outcome imports, correction history            | Recipe/outcome tests; independent import replay after project deletion; verified observed attribution with a snapshotted run                     |
+| 07 Experiments/release   | Pairing, mismatch disclosures, reports, reviewed allowlisted export, corrections/withdrawal, docs/CI                     | Comparison/export tests; actual reviewed-export CLI smoke                                  |
+
+## Executed verification
+
+- `bun run check`: strict TypeScript and package boundaries passed after integration and after final runtime protocol changes.
+- `bun test`: **169 passed, 1 skipped, 0 failed**, 170 tests across 15 files. The skip is the opt-in Docker runtime test, not a passing qualification claim.
+- Focused `bun test packages/omp/test/protocol`: passed after adding regressions for host message annotations and operator-only custom skill messages.
+- `bun tools/smoke.ts`: actual source CLI passed `init → validate → freeze → run → replay → report → reviewed export`; zero paid requests. Four-slot Maple accounting matched the reference, and replay retained the report digest.
+- Outcome integration: six existing controller tests passed; the new observed-attribution regression passed separately after its fixture fixes. A missing verified run is rejected; with a linked run, observed attribution survives deletion of both the source project and source run. Tampering with a non-witness supporting artifact is rejected. Import snapshots now bind all referenced artifact/source indexes and the sealed linked run, not just the event witness.
+- Actual source CLI exercised `init → freeze → run → replay` for local service (20 slots), portfolio (20) and brandless research (16), with zero paid requests and matching replay digests.
+- Pinned OMP image preparation completed. Image: `sha256:c56857c838c157b0c9341835d5e3e10a4682f36c7e589ad02fffd9b43f8b82da`; executable: `942a0c59a13a2eccffceab551e73ca9a5a148d69ae6320b7bfa1a7a130aafad3`.
+
+Build verification belongs to CI. The workflow checks source and built CLI paths; no local CLI build or remote CI pass is claimed.
+
+## Actual-runtime qualification
+
+Qualification uses the real pinned OMP executable in a network-isolated container, a local deterministic provider, and controller fixture tools. The operator probe separately exercises skill discovery and slash expansion; it cannot qualify the cold subject.
+
+Initial attempts exposed integration defects that mocked peers could not establish: the `omp/` version banner, executable native-addon extraction and home ownership, emitted versus persisted host message annotations, command-inventory skill discovery without a skill-reader tool, operator-only `custom` skill messages, and low-level provider retries that are independent of OMP's session retry setting. These were repaired without relaxing cold-worker tool/prompt isolation. Failed attempt receipts are retained locally under ignored `packages/omp/.runtime/`, not relabeled as passes.
+
+The controller now terminates transient provider/transport failures with their original receipt and blocks repeated identical inference bodies before another upstream dispatch. A tool-budget refusal before the cancellation race was attached also exposed an unhandled rejection; the cancellation promise is now observed before preflight, while the failure remains a budget refusal.
+
+Final qualification passed in `packages/omp/.runtime/qualification-010/qualification.json`: all 26 checks passed (12 protocol checks and 14 actual-runtime probes), using the pinned OMP executable and deterministic local provider with zero paid calls. This covers startup/tools, provider errors, hidden retry prevention, cancellation, request/tool/token/cost/wall budgets, polluted-host exclusion, repeatable normalized evidence, and network/filesystem isolation. The final cleanup repair uses single-flight asynchronous container removal so RPC and HTTP drains remain live during teardown.
+
+The separate `operator-006/operator-qualification.json` proves skill discovery and slash invocation with one local fake-provider request and zero paid calls. This operator proof is distinct from cold-worker qualification. Runtime receipts remain local and ignored; qualification does not establish compatibility with live provider accounts or real-site visibility.
+
+## Deliberate deviations and release gates
+
+- Runtime schema refinements add missing `type` declarations to conditional object/array bounds so Ajv strict mode can compile them. The archived schema is untouched. Generated TypeScript omits conditional `allOf` refinements because its generator otherwise erases structural types; runtime Ajv still enforces them.
+- The executable Maple fixture repairs its unobserved production outcome's `recipe_id` to `null`, matching the outcome specification. The archived fixture remains untouched.
+- Recovery closes uncertain dispatched attempts as canceled without retry. It never guesses whether the provider billed an interrupted request.
+- Grading preserves every historical judgement. Paid model calls require explicit captured responses/receipts; replay never silently rejudges.
+- The 24 semantic calibration cases are proposed fixture labels, not human decisions. Human review and measured calibration remain prerequisites to public semantic accuracy claims.
+- Live Gemini/Brave/provider access and a real-domain pilot were not exercised. Offline adapter tests are not live-provider compatibility or real-site visibility measurements.
+- This is an unpublished source-checkout release. Publication, personal skill installation and external account setup remain separate authorized operations.

@@ -1,0 +1,9 @@
+{
+  "type": "search",
+  "query": { "original": "synthetic café search", "more_results_available": false, "spellcheck_off": true },
+  "web": { "results": [
+    { "title": "First unrelated result", "url": "https://example.org/unrelated", "description": "Synthetic rank one.", "unknown_future_field": "retain in raw" },
+    { "title": "Second result", "url": "https://example.com/target", "description": "Synthetic rank two stays second." },
+    { "title": "Untrusted result", "url": "http://169.254.169.254/latest/meta-data/", "description": "A search URL is not fetch permission." }
+  ] }
+}

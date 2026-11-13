@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.1.0 — 2026-11-12 (source checkout; unpublished)
+
+- Import and preserve the verified 66-file Intent Lab reference specification.
+- Implement strict contracts, source-bound snapshots, journaled execution, recovery, replay, reports and reviewed aggregate exports.
+- Add resumable operator wizard, compiler, synthetic examples and family-aware comparisons.
+- Add isolated OMP RPC subject and offline qualification harness, manual capture import, Gemini Interactions/Search, Brave and bounded public document fetching.
+- Add evidence-linked grading, exact content-sweep validation, recipe predicates and independent production-outcome imports with correction history.
+- Retain upstream provenance and explicitly separate synthetic evidence, controlled subjects, external surfaces and real outcomes.
+
+Human semantic calibration and paid/live-provider measurement are not claimed. No publication or personal skill installation is performed.

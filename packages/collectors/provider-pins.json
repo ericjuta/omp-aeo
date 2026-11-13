@@ -1,0 +1,47 @@
+{
+  "schema_version": "intent-lab.collector-pins.v1",
+  "researched_at": "2026-11-12",
+  "evidence_class": "official_documentation_and_synthetic_fixtures",
+  "live_qualification": false,
+  "live_paid_requests": 0,
+  "gemini": {
+    "adapter": "gemini_interactions@1.0.0",
+    "transport": "REST; no provider SDK",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+    "header": { "Api-Revision": "2026-05-20" },
+    "model": "gemini-3.8-flash",
+    "shape": "steps[].model_output.content[].text.annotations[]",
+    "url_citation_offset_unit": "utf8_byte",
+    "sources": [
+      "https://aistudio.google.com/docs/google-search",
+      "https://aistudio.google.com/docs/interactions-breaking-changes-may-2026.md",
+      "https://aistudio.google.com/api-reference/interactions-api/create-interaction.md"
+    ],
+    "source_findings": [
+      "The grounding REST example specifies Api-Revision: 2026-05-20.",
+      "The migration guide replaces outputs with steps and removes the legacy schema on 2026-06-08.",
+      "The UrlCitation reference says start_index is measured in bytes and end_index is exclusive.",
+      "Guide language slicing examples do not establish Unicode offset semantics. This parser follows the typed REST reference, not JavaScript string slicing.",
+      "The reference declares arguments.queries, although one example shows query. Missing queries remain unknown rather than guessed.",
+      "Search suggestions remain raw private evidence. This package does not implement a compliant public search-suggestion renderer."
+    ]
+  },
+  "brave": {
+    "adapter": "brave_web_search@1.0.0",
+    "endpoint": "https://api.search.brave.com/res/v1/web/search",
+    "header": { "Api-Version": "2023-01-01" },
+    "version_evidence": "Versioning guide documents this dated header example. No account-backed compatibility test was performed.",
+    "sources": [
+      "https://api-dashboard.search.brave.com/app/documentation/web-search/get-started",
+      "https://api-dashboard.search.brave.com/api-reference/web/search/get",
+      "https://api-dashboard.search.brave.com/documentation/guides/versioning"
+    ],
+    "reranking": "No goggles/goggles_id, custom boosts, target-domain inputs or arbitrary headers. operators=false."
+  },
+  "fixtures": [
+    { "path": "fixtures/gemini-2026-05-20.json", "sha256": "3b0cca3ddf72493e0565e48cf29ca8fa2e1c3903b28029d64f406ca1c17ef416", "provenance": "synthetic" },
+    { "path": "fixtures/gemini-faults.json", "sha256": "957cff5b6a2fef49fe1b6a8daf9a2a1f46c0f6d6d33f9731f2dc01d4c753944e", "provenance": "synthetic" },
+    { "path": "fixtures/manual-no-feature.json", "sha256": "c7a39d6344270f23560d12ba13c76c9e78aaac054d84066cb8ac594936849b36", "provenance": "synthetic" },
+    { "path": "fixtures/brave-2023-01-01.json", "sha256": "948860341b6b4c32ab0ead41df4d72f31c051e886048c23ff47caf3c18755c97", "provenance": "synthetic" }
+  ]
+}

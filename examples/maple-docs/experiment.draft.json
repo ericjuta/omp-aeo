@@ -1,0 +1,129 @@
+{
+  "schema_version": "intent-lab.v1",
+  "record_type": "experiment",
+  "experiment_id": null,
+  "project_id": "maple-docs",
+  "state": "draft",
+  "frozen_at": null,
+  "input_digests": {
+    "project.json": "16724f0f268e6c9f75b720ff7a02a7f78576bbce025f8efb1086affc6a65935b",
+    "intents.jsonl": "4a2147e6f358161cd566886f3432f16cc0cd7c7a63acca24c6ebe7c36194d6cc",
+    "capabilities.jsonl": "1f0fe792c3eed29cb741df8d8105d2a5bb2a3dc2088faf142d47b669a0b60665",
+    "sources.jsonl": "d5a3c348688f29511a5293e84c6b60a98b9ac6ad4e87c114a58904e220f13cf1",
+    "recipes.json": "8bade03d3d094511a24fd84983a62e1ce78577fe417bd7841b68a0d57aa7dcfe",
+    "rubric.json": "3b12a6df9b456a4d90127740548de1b7ad4d1ee8a282f36cf5a1af6daebc0ce2",
+    "artifacts.jsonl": "481aa1ed6dc657eeb5b7cb44c39ecd8d916e5ab415199bba81694f231018c641"
+  },
+  "conditions": [
+    {
+      "condition_id": "fixture-discovery-v1",
+      "lane": "controlled_discovery",
+      "mode": "fixture",
+      "surface": "synthetic_fixture",
+      "adapter": "fixture",
+      "adapter_version": "spec-v1",
+      "provider": null,
+      "model": null,
+      "locale": "en-GB",
+      "retrieval_mode": "fixture",
+      "qualification": "fixture_only",
+      "settings": {
+        "simulated_statuses": [
+          "valid_answer",
+          "valid_answer",
+          "provider_error",
+          "task_budget_exhausted"
+        ],
+        "live_visibility_measured": false
+      },
+      "credential_refs": {},
+      "configuration_digest": "4055cbd3537096d783a68249251dd79b5c16ec113b917355047df1f1a1705b93"
+    }
+  ],
+  "slots": [
+    {
+      "slot_id": "slot-7c16faf5763a5e225f0665ee5bf3d64546e4ecefc2be364c2f74f5f29de51c09",
+      "case_id": "quoted-csv-1",
+      "variant_id": "v1",
+      "condition_id": "fixture-discovery-v1",
+      "repetition": 1
+    },
+    {
+      "slot_id": "slot-85d886431c14619e372a52a248b62620be61e535ef3366ed13215f1ea62b08e2",
+      "case_id": "quoted-csv-1",
+      "variant_id": "v1",
+      "condition_id": "fixture-discovery-v1",
+      "repetition": 2
+    },
+    {
+      "slot_id": "slot-652427a31bf591b38cb2196f6c9a031d04f568da76ee9b5309182b3977984847",
+      "case_id": "quoted-csv-2",
+      "variant_id": "v2",
+      "condition_id": "fixture-discovery-v1",
+      "repetition": 1
+    },
+    {
+      "slot_id": "slot-fb16e05f11edfa8efa52d20225e7e5aaa7ad7f845bcf9e3a7bc2992af9d4d74a",
+      "case_id": "quoted-csv-2",
+      "variant_id": "v2",
+      "condition_id": "fixture-discovery-v1",
+      "repetition": 2
+    }
+  ],
+  "budget": {
+    "currency": "USD",
+    "max_total_cost": 0,
+    "cost_limit_kind": "fixture_zero",
+    "max_total_attempts": 4,
+    "max_concurrency": 1,
+    "max_wall_time_ms": 60000,
+    "max_tool_calls_per_attempt": 0,
+    "max_input_tokens_per_attempt": 0,
+    "max_output_tokens_per_attempt": 0,
+    "authorization_ref": null,
+    "max_provider_requests_total": 0,
+    "max_search_requests": 0,
+    "max_judge_calls": 0,
+    "pricing_source_refs": []
+  },
+  "retry_policy": {
+    "max_attempts_per_slot": 1,
+    "selection": "single_attempt"
+  },
+  "parent_experiment_id": null,
+  "manifest_digest": null,
+  "data_provenance": "synthetic",
+  "grader": {
+    "mode": "fixture_annotation",
+    "rubric_id": "fixture-annotations-v1",
+    "rubric_digest": "5115e1632f0aeb7488306505c20417a42d94df1d79d460cf07b940763369c677",
+    "dimensions": [
+      "entity_mentioned",
+      "entity_cited",
+      "entity_recommended",
+      "claim_supported",
+      "useful_next_step",
+      "recipe_completed",
+      "user_task_satisfied"
+    ],
+    "provider": null,
+    "model": null,
+    "configuration_digest": "91524ed7df4292e4943828d2e22333772fc618931f6cd092cf37b60e1957500c"
+  },
+  "outcome_specs": [
+    {
+      "outcome_type": "recipe_completed",
+      "predicate_id": "rows-equal",
+      "predicate_version": 1,
+      "recipe_id": "parse-quoted-fixture",
+      "witness": "fixture_result"
+    },
+    {
+      "outcome_type": "first_workflow_complete",
+      "predicate_id": "real-developer-import",
+      "predicate_version": 1,
+      "recipe_id": null,
+      "witness": "unobserved"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "intent-lab.manual.v1",
+  "surface": "google_ai_mode",
+  "query": "Synthetic query for a no-feature capture",
+  "answer": null,
+  "citations": [],
+  "captured_at": "2026-11-12T00:00:00Z",
+  "locale": "en-US",
+  "authenticated": null,
+  "personalization": null,
+  "model": null,
+  "feature_present": false,
+  "capture_complete": true,
+  "artifact_refs": []
+}

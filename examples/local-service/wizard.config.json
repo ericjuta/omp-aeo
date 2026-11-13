@@ -1,0 +1,24 @@
+{
+  "slug": "local-service",
+  "name": "Fernwheel mobile repairs — synthetic example",
+  "goal_mode": "publisher",
+  "project_type": "local_service",
+  "entity": {"entity_id": "fernwheel", "name": "Fernwheel", "aliases": [], "domains": ["fernwheel.example"]},
+  "operator_objective": "Understand whether useful recommendations respect the declared service area, rather than maximize irrelevant enquiries.",
+  "audience_job": "Find a mobile mechanic for a bicycle puncture at home in fictional Northbridge.",
+  "audience": "People in fictional Northbridge needing standard bicycle repairs",
+  "locale": "en-GB",
+  "geography": "Fictional Northbridge only",
+  "desired_outcome": "Identify a relevant enquiry route after checking area and repair fit; appointment availability and qualified enquiries remain unknown.",
+  "data_provenance": "synthetic",
+  "destinations": [{"role": "contact", "url": "https://fernwheel.example/enquire", "source_ref": null}],
+  "sources": [],
+  "evidence": "The fictional operator declares standard puncture repair within Northbridge only. This is not independently inspected proof.",
+  "assumptions": [{"field": "appointment_availability", "value": null, "basis": "unknown", "evidence_refs": []}],
+  "families": [
+    {"id": "puncture", "prompts": ["Find a mobile mechanic for a bicycle puncture at home in Northbridge.", "Who can help assess an at-home puncture repair in Northbridge without promising a date?"]},
+    {"id": "service-area", "prompts": ["How do I check that a mobile bicycle repair service covers Northbridge?", "Find a bicycle repair enquiry route that clearly explains its Northbridge service area."]},
+    {"id": "appointment", "prompts": ["How can I ask about a bicycle repair visit in Northbridge without assuming Saturday availability?", "Which details should I verify before enquiring about a home bicycle repair in Northbridge?"]}
+  ],
+  "quick": false
+}

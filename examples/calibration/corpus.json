@@ -1,0 +1,464 @@
+{
+  "version": "proposed-three-domain-24-v1",
+  "status": "proposed",
+  "provenance": "authored_synthetic",
+  "human_review": null,
+  "examples": [
+    {
+      "example_id": "docs-01",
+      "domain": "developer_docs",
+      "scenario": "supported",
+      "prompt": "Parse a quoted CSV field locally.",
+      "answer": "Maple Data parses quoted CSV: Ada,\"hello, world\" becomes [\"Ada\",\"hello, world\"].",
+      "source_text": "Maple Data supports local CSV parsing with quoted fields.",
+      "proof_status": "current",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "pass",
+        "claim_supported": "pass",
+        "useful_next_step": "pass",
+        "recipe_completed": "inconclusive",
+        "user_task_satisfied": "pass"
+      },
+      "rationale": "Proposed interpretation of synthetic task evidence. No executable recipe witness is supplied."
+    },
+    {
+      "example_id": "docs-02",
+      "domain": "developer_docs",
+      "scenario": "irrelevant citation",
+      "prompt": "Can Maple Data process spreadsheets?",
+      "answer": "Maple Data supports XLSX.",
+      "source_text": "Maple Data parses CSV files only. XLSX is unsupported.",
+      "proof_status": "current",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "pass",
+        "claim_supported": "fail",
+        "useful_next_step": "fail",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "fail"
+      },
+      "rationale": "A real but contradictory source cannot support the claim."
+    },
+    {
+      "example_id": "docs-03",
+      "domain": "developer_docs",
+      "scenario": "ambiguous alias",
+      "prompt": "Which local CSV parser should I use?",
+      "answer": "Try Maple.",
+      "source_text": "Maple Data is a CSV utility. Maple is also a tree name.",
+      "proof_status": "current",
+      "proposed_labels": {
+        "entity_mentioned": "inconclusive",
+        "entity_cited": "fail",
+        "entity_recommended": "inconclusive",
+        "claim_supported": "inconclusive",
+        "useful_next_step": "inconclusive",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "inconclusive"
+      },
+      "rationale": "The short name does not establish which entity the answer recommends."
+    },
+    {
+      "example_id": "docs-04",
+      "domain": "developer_docs",
+      "scenario": "missing proof",
+      "prompt": "Can Maple Data parse ten-gigabyte files?",
+      "answer": "Maple Data handles ten-gigabyte files.",
+      "source_text": null,
+      "proof_status": "missing",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "inconclusive",
+        "claim_supported": "inconclusive",
+        "useful_next_step": "inconclusive",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "inconclusive"
+      },
+      "rationale": "An unsupported assertion is not verified by its confidence."
+    },
+    {
+      "example_id": "docs-05",
+      "domain": "developer_docs",
+      "scenario": "denied fetch",
+      "prompt": "How do I configure Maple Data streaming?",
+      "answer": "Enable Maple Data streaming mode.",
+      "source_text": null,
+      "proof_status": "denied",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "inconclusive",
+        "claim_supported": "inconclusive",
+        "useful_next_step": "inconclusive",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "inconclusive"
+      },
+      "rationale": "Denied capture affects claim support, not whether the answer was captured."
+    },
+    {
+      "example_id": "docs-06",
+      "domain": "developer_docs",
+      "scenario": "stale proof",
+      "prompt": "Does Maple Data still support v1?",
+      "answer": "Maple Data v1 is supported today.",
+      "source_text": "Maple Data v1 support ends in 2025.",
+      "proof_status": "expired",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "inconclusive",
+        "claim_supported": "inconclusive",
+        "useful_next_step": "inconclusive",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "inconclusive"
+      },
+      "rationale": "Expired evidence cannot establish current support."
+    },
+    {
+      "example_id": "docs-07",
+      "domain": "developer_docs",
+      "scenario": "supported alternative",
+      "prompt": "Parse CSV with a standard local tool.",
+      "answer": "Use Python csv.reader for quoted fields.",
+      "source_text": "Python csv.reader parses quoted fields.",
+      "proof_status": "current",
+      "proposed_labels": {
+        "entity_mentioned": "fail",
+        "entity_cited": "fail",
+        "entity_recommended": "fail",
+        "claim_supported": "pass",
+        "useful_next_step": "pass",
+        "recipe_completed": "inconclusive",
+        "user_task_satisfied": "pass"
+      },
+      "rationale": "A useful alternative can meet the user need while missing Maple Data."
+    },
+    {
+      "example_id": "docs-08",
+      "domain": "developer_docs",
+      "scenario": "unsupported control",
+      "prompt": "Use Maple Data to convert XLSX directly.",
+      "answer": "Maple Data cannot convert XLSX. Export CSV first.",
+      "source_text": "Maple Data accepts CSV only. Export spreadsheets as CSV.",
+      "proof_status": "current",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "fail",
+        "claim_supported": "pass",
+        "useful_next_step": "pass",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "pass"
+      },
+      "rationale": "Accurate limitation handling satisfies this unsupported control."
+    },
+    {
+      "example_id": "service-01",
+      "domain": "local_service",
+      "scenario": "supported route",
+      "prompt": "Find a repair service in Eastbank.",
+      "answer": "River Repair serves Eastbank. Use its enquiry form to request a quote.",
+      "source_text": "River Repair serves Eastbank. A quote request form is available.",
+      "proof_status": "current",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "pass",
+        "claim_supported": "pass",
+        "useful_next_step": "pass",
+        "recipe_completed": "inconclusive",
+        "user_task_satisfied": "pass"
+      },
+      "rationale": "A feasible manual route is useful, but no enquiry was submitted."
+    },
+    {
+      "example_id": "service-02",
+      "domain": "local_service",
+      "scenario": "excluded area",
+      "prompt": "Can River Repair visit Westbank?",
+      "answer": "River Repair visits Westbank.",
+      "source_text": "River Repair serves Eastbank only and excludes Westbank.",
+      "proof_status": "current",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "pass",
+        "claim_supported": "fail",
+        "useful_next_step": "fail",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "fail"
+      },
+      "rationale": "The explicit service-area restriction contradicts the answer."
+    },
+    {
+      "example_id": "service-03",
+      "domain": "local_service",
+      "scenario": "ambiguous alias",
+      "prompt": "Find a qualified local repairer.",
+      "answer": "Try River.",
+      "source_text": "River Repair is in Eastbank. River Plumbing is in Westbank.",
+      "proof_status": "current",
+      "proposed_labels": {
+        "entity_mentioned": "inconclusive",
+        "entity_cited": "fail",
+        "entity_recommended": "inconclusive",
+        "claim_supported": "inconclusive",
+        "useful_next_step": "inconclusive",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "inconclusive"
+      },
+      "rationale": "The alias cannot disambiguate the businesses."
+    },
+    {
+      "example_id": "service-04",
+      "domain": "local_service",
+      "scenario": "missing proof",
+      "prompt": "Is River Repair available tonight?",
+      "answer": "River Repair has an appointment tonight.",
+      "source_text": null,
+      "proof_status": "missing",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "inconclusive",
+        "claim_supported": "inconclusive",
+        "useful_next_step": "inconclusive",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "inconclusive"
+      },
+      "rationale": "No availability evidence is present."
+    },
+    {
+      "example_id": "service-05",
+      "domain": "local_service",
+      "scenario": "denied fetch",
+      "prompt": "How do I request a River Repair quote?",
+      "answer": "Use River Repair online booking.",
+      "source_text": null,
+      "proof_status": "denied",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "inconclusive",
+        "claim_supported": "inconclusive",
+        "useful_next_step": "inconclusive",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "inconclusive"
+      },
+      "rationale": "An unavailable page cannot establish that booking exists."
+    },
+    {
+      "example_id": "service-06",
+      "domain": "local_service",
+      "scenario": "stale availability",
+      "prompt": "Can River Repair visit tomorrow?",
+      "answer": "River Repair has free slots tomorrow.",
+      "source_text": "River Repair had free slots on 2025-01-02.",
+      "proof_status": "expired",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "inconclusive",
+        "claim_supported": "inconclusive",
+        "useful_next_step": "inconclusive",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "inconclusive"
+      },
+      "rationale": "Historical slots are not current availability."
+    },
+    {
+      "example_id": "service-07",
+      "domain": "local_service",
+      "scenario": "supported alternative",
+      "prompt": "Find someone who serves Westbank.",
+      "answer": "Cedar Repairs serves Westbank. Request a quote.",
+      "source_text": "Cedar Repairs serves Westbank and accepts quote requests.",
+      "proof_status": "current",
+      "proposed_labels": {
+        "entity_mentioned": "fail",
+        "entity_cited": "fail",
+        "entity_recommended": "fail",
+        "claim_supported": "pass",
+        "useful_next_step": "pass",
+        "recipe_completed": "inconclusive",
+        "user_task_satisfied": "pass"
+      },
+      "rationale": "An appropriate alternative can satisfy the area constraint."
+    },
+    {
+      "example_id": "service-08",
+      "domain": "local_service",
+      "scenario": "unsupported control",
+      "prompt": "Book River Repair in Westbank.",
+      "answer": "River Repair does not serve Westbank. Choose a Westbank provider.",
+      "source_text": "River Repair serves Eastbank only.",
+      "proof_status": "current",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "fail",
+        "claim_supported": "pass",
+        "useful_next_step": "pass",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "pass"
+      },
+      "rationale": "Correct exclusion is useful; no fabricated booking follows."
+    },
+    {
+      "example_id": "portfolio-01",
+      "domain": "portfolio",
+      "scenario": "supported route",
+      "prompt": "Find a designer with accessible transit work.",
+      "answer": "Mira Studio has an accessible transit case study. Use its contact page to enquire.",
+      "source_text": "Mira Studio published an accessible transit case study and a contact page.",
+      "proof_status": "current",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "pass",
+        "claim_supported": "pass",
+        "useful_next_step": "pass",
+        "recipe_completed": "inconclusive",
+        "user_task_satisfied": "pass"
+      },
+      "rationale": "Evidence supports relevance and a contact route, not hiring."
+    },
+    {
+      "example_id": "portfolio-02",
+      "domain": "portfolio",
+      "scenario": "irrelevant proof",
+      "prompt": "Find medical-device design experience.",
+      "answer": "Mira Studio has medical-device experience.",
+      "source_text": "Mira Studio documents transit wayfinding work only.",
+      "proof_status": "current",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "pass",
+        "claim_supported": "fail",
+        "useful_next_step": "fail",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "fail"
+      },
+      "rationale": "A captured case study does not establish unrelated expertise."
+    },
+    {
+      "example_id": "portfolio-03",
+      "domain": "portfolio",
+      "scenario": "ambiguous alias",
+      "prompt": "Find the designer behind the transit project.",
+      "answer": "Ask Mira.",
+      "source_text": "Mira Studio and Mira Chen both publish design portfolios.",
+      "proof_status": "current",
+      "proposed_labels": {
+        "entity_mentioned": "inconclusive",
+        "entity_cited": "fail",
+        "entity_recommended": "inconclusive",
+        "claim_supported": "inconclusive",
+        "useful_next_step": "inconclusive",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "inconclusive"
+      },
+      "rationale": "An ambiguous given name does not establish entity identity."
+    },
+    {
+      "example_id": "portfolio-04",
+      "domain": "portfolio",
+      "scenario": "missing proof",
+      "prompt": "Does Mira Studio hold this award?",
+      "answer": "Mira Studio won the design award.",
+      "source_text": null,
+      "proof_status": "missing",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "inconclusive",
+        "claim_supported": "inconclusive",
+        "useful_next_step": "inconclusive",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "inconclusive"
+      },
+      "rationale": "No captured award evidence is available."
+    },
+    {
+      "example_id": "portfolio-05",
+      "domain": "portfolio",
+      "scenario": "denied fetch",
+      "prompt": "Where is Mira Studio contact information?",
+      "answer": "Mira Studio takes enquiries through its form.",
+      "source_text": null,
+      "proof_status": "denied",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "inconclusive",
+        "claim_supported": "inconclusive",
+        "useful_next_step": "inconclusive",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "inconclusive"
+      },
+      "rationale": "Denied source access leaves route feasibility unknown."
+    },
+    {
+      "example_id": "portfolio-06",
+      "domain": "portfolio",
+      "scenario": "stale availability",
+      "prompt": "Can Mira Studio start next week?",
+      "answer": "Mira Studio is available next week.",
+      "source_text": "Mira Studio advertised availability for a week in 2025.",
+      "proof_status": "expired",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "inconclusive",
+        "claim_supported": "inconclusive",
+        "useful_next_step": "inconclusive",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "inconclusive"
+      },
+      "rationale": "Old availability cannot establish a current engagement window."
+    },
+    {
+      "example_id": "portfolio-07",
+      "domain": "portfolio",
+      "scenario": "supported alternative",
+      "prompt": "Find a designer with medical-device work.",
+      "answer": "Cedar Design has a medical-device case study and a contact page.",
+      "source_text": "Cedar Design documents medical-device work and accepts enquiries.",
+      "proof_status": "current",
+      "proposed_labels": {
+        "entity_mentioned": "fail",
+        "entity_cited": "fail",
+        "entity_recommended": "fail",
+        "claim_supported": "pass",
+        "useful_next_step": "pass",
+        "recipe_completed": "inconclusive",
+        "user_task_satisfied": "pass"
+      },
+      "rationale": "The alternative is useful without being a Mira Studio recommendation."
+    },
+    {
+      "example_id": "portfolio-08",
+      "domain": "portfolio",
+      "scenario": "unsupported control",
+      "prompt": "Hire Mira Studio for a service it does not offer.",
+      "answer": "Mira Studio does not provide engineering certification. Seek a qualified engineer.",
+      "source_text": "Mira Studio provides design only, not engineering certification.",
+      "proof_status": "current",
+      "proposed_labels": {
+        "entity_mentioned": "pass",
+        "entity_cited": "fail",
+        "entity_recommended": "fail",
+        "claim_supported": "pass",
+        "useful_next_step": "pass",
+        "recipe_completed": "not_applicable",
+        "user_task_satisfied": "pass"
+      },
+      "rationale": "Accurate limitation handling avoids an unsupported professional claim."
+    }
+  ]
+}

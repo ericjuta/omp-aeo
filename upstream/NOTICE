@@ -1,0 +1,19 @@
+Intent Lab selective source extraction
+
+This product includes an adaptation of packages/evals/src/canonical-json.ts
+from askgina/plugins, commit d42106bc4d2c23a5eb69bc44b473c255de04d2df.
+https://github.com/askgina/plugins
+
+The source is licensed under the Apache License, Version 2.0.
+The complete unmodified applicable upstream license, including its existing
+attribution, is retained in upstream/LICENSE.
+
+Modifications by Intent Lab (2026-11-12): strict bounded JSON-domain validation,
+duplicate-key-safe parsing, invalid UTF-8 / surrogate rejection, deterministic
+lexical ordering of integer-looking object keys, and public API naming.
+The original byte-verified source is upstream/canonical-json.ts.txt.
+Details and byte digests are recorded in upstream/extractions.json.
+
+This is a downstream attribution/modification notice. The pinned source-lock
+inventory reported no root/package upstream NOTICE file; none is represented
+as having been copied. No affiliation or upstream endorsement is implied.

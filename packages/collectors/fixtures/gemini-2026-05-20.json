@@ -1,0 +1,19 @@
+{
+  "id": "synthetic-interaction-unicode",
+  "object": "interaction",
+  "model": "gemini-3.8-flash",
+  "status": "completed",
+  "created": "2026-11-12T00:00:00Z",
+  "updated": "2026-11-12T00:00:01Z",
+  "future_metadata": { "preserve_me": "original wire bytes" },
+  "steps": [
+    { "type": "thought", "summary": [{ "type": "text", "text": "Synthetic private thought, not the answer." }] },
+    { "type": "google_search_call", "id": "search-1", "arguments": { "queries": ["synthetic unicode café", "synthetic 東京"] } },
+    { "type": "google_search_result", "call_id": "search-1", "result": [{ "search_suggestions": "<style>.fixture{color:blue}</style><div class=fixture>Google suggestions fixture</div>" }] },
+    { "type": "model_output", "content": [
+      { "type": "text", "text": "😀 café 東京", "annotations": [{ "type": "url_citation", "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/synthetic", "title": "Synthetic tracking source", "start_index": 5, "end_index": 17 }] },
+      { "type": "text", "text": "\nRead source.", "annotations": [{ "type": "url_citation", "url": "https://example.com/evidence", "title": "Synthetic source", "start_index": 1, "end_index": 12 }] }
+    ] }
+  ],
+  "usage": { "total_input_tokens": 20, "total_output_tokens": 10, "total_thought_tokens": 5, "total_tokens": 35, "total_tool_use_tokens": 12 }
+}

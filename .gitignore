@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.intent-lab/
+.env
+.env.*
+*.log
+coverage/

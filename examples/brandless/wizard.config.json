@@ -1,0 +1,23 @@
+{
+  "slug": "brandless",
+  "name": "Accessible note-taking — synthetic category study",
+  "goal_mode": "personal_research",
+  "project_type": "research",
+  "entity": null,
+  "operator_objective": "Understand which evidence helps compare accessible note-taking software without promoting a target brand.",
+  "audience_job": "Compare note-taking tools for keyboard-only use with a documented offline workflow.",
+  "audience": "People comparing keyboard-accessible note-taking workflows",
+  "locale": "en",
+  "geography": null,
+  "desired_outcome": "Identify verifiable suitability criteria and an evidence-backed next step; real adoption remains unknown.",
+  "data_provenance": "synthetic",
+  "sources": [],
+  "evidence": null,
+  "assumptions": [{"field": "candidate_accessibility", "value": null, "basis": "unknown", "evidence_refs": []}],
+  "families": [
+    {"id": "keyboard", "prompts": ["How can I compare note-taking software for keyboard-only navigation?", "Which documented checks help establish whether a note-taking tool can be operated without a mouse?"]},
+    {"id": "offline", "prompts": ["Compare evidence for offline note-taking workflows without uploading private notes.", "What must I verify before relying on an offline note-taking tool?"]},
+    {"id": "export", "prompts": ["How do I check that a note-taking workflow supports usable local export?", "Which evidence helps me avoid losing access to notes when changing software?"]}
+  ],
+  "quick": false
+}
