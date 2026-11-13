@@ -16,6 +16,7 @@ import type {
   SlotDisposition,
   Judgement,
   GradeSet,
+  GraderConfig,
   Outcome,
   Usage,
 } from './contracts/types.ts';
@@ -32,6 +33,86 @@ export interface Bundle {
   judgements: Judgement[];
   gradeSet: GradeSet | null;
   outcomes: Outcome[];
+  /** Successor model grading bound by a separate grade seal. The frozen experiment is never changed. */
+  successor?: SuccessorGrading;
+}
+/**
+ * Replaces the frozen grader for one sealed grade set only. Its judge calls are authorized
+ * separately from the frozen experiment budget; its receipts live under their own evidence root.
+ */
+export interface SuccessorGrading {
+  version: 'intent-lab.successor-grading.v1';
+  source: 'successor_grade_seal';
+  grader: GraderConfig;
+  max_judge_calls: number;
+  base_run_seal_sha256: string;
+  plan_digest: string;
+  calibration_version: string;
+  calibration_status: 'proposed';
+  artifacts: ArtifactReceipt[];
+}
+const SHA256 = /^[0-9a-f]{64}$/;
+function validateSuccessor(successor: SuccessorGrading, frozen: GraderConfig): void {
+  requireIntegrity(
+    Object.keys(successor).sort().join() ===
+      'artifacts,base_run_seal_sha256,calibration_status,calibration_version,grader,max_judge_calls,plan_digest,source,version' &&
+      successor.version === 'intent-lab.successor-grading.v1' &&
+      successor.source === 'successor_grade_seal',
+    'invalid successor grading',
+  );
+  const grader = successor.grader;
+  requireIntegrity(
+    Object.keys(grader).sort().join() ===
+      'configuration_digest,dimensions,mode,model,provider,rubric_digest,rubric_id' &&
+      grader.mode === 'model' &&
+      typeof grader.provider === 'string' &&
+      grader.provider.length > 0 &&
+      grader.provider.length <= 200 &&
+      typeof grader.model === 'string' &&
+      grader.model.length > 0 &&
+      grader.model.length <= 200 &&
+      SHA256.test(grader.configuration_digest),
+    'invalid successor grader identity',
+  );
+  requireIntegrity(
+    grader.rubric_id === frozen.rubric_id &&
+      grader.rubric_digest === frozen.rubric_digest &&
+      equal(grader.dimensions, frozen.dimensions),
+    'successor grader rubric mismatch',
+  );
+  requireIntegrity(
+    Number.isSafeInteger(successor.max_judge_calls) && successor.max_judge_calls > 0,
+    'successor judge calls not authorized',
+  );
+  requireIntegrity(
+    SHA256.test(successor.base_run_seal_sha256) && SHA256.test(successor.plan_digest),
+    'invalid successor binding',
+  );
+  requireIntegrity(
+    typeof successor.calibration_version === 'string' &&
+      successor.calibration_version.trim().length > 0 &&
+      successor.calibration_version.length <= 200 &&
+      successor.calibration_status === 'proposed',
+    'invalid successor calibration',
+  );
+  requireIntegrity(Array.isArray(successor.artifacts), 'invalid successor receipts');
+  for (const artifact of successor.artifacts) {
+    validateRecord('artifact_receipt', artifact);
+    requireIntegrity(
+      artifact.kind === 'tool_result' &&
+        artifact.confidentiality === 'private' &&
+        artifact.media_type === 'application/json',
+      'invalid successor receipt',
+    );
+  }
+}
+/** A judgeable observation is a complete captured answer; everything else stays deterministic. */
+export function judgeable(observation: Observation): boolean {
+  return (
+    observation.status === 'valid_answer' &&
+    observation.capture_complete &&
+    observation.answer !== null
+  );
 }
 function requireIntegrity(condition: unknown, code: string): asserts condition {
   if (!condition) throw new Error(`INTEGRITY: ${code}`);
@@ -241,6 +322,9 @@ export function validateBundleRecords(bundle: Bundle): void {
   validateRecord('project', bundle.project);
   validateExperiment(bundle.experiment, bundle.cases);
   const exp = bundle.experiment;
+  const successor = bundle.successor;
+  if (successor !== undefined) validateSuccessor(successor, exp.grader);
+  const grader = successor?.grader ?? exp.grader;
   requireIntegrity(bundle.project.project_id === exp.project_id, 'project mismatch');
   const cases = index(bundle.cases, (c) => c.case_id, 'case');
   const conditions = index(exp.conditions, (c) => c.condition_id, 'condition');
@@ -260,13 +344,22 @@ export function validateBundleRecords(bundle: Bundle): void {
   const dispositions = index(bundle.dispositions, (d) => d.slot_id, 'disposition');
   const judgements = index(bundle.judgements, (j) => j.judgement_id, 'judgement');
   const outcomes = index(bundle.outcomes, (o) => o.outcome_id, 'outcome');
+  const judgeReceipts = index(successor?.artifacts ?? [], (a) => a.artifact_id, 'judge receipt');
   distinct(
-    [...sources.keys(), ...artifacts.keys(), ...recipes.keys(), ...observations.keys()],
+    [
+      ...sources.keys(),
+      ...artifacts.keys(),
+      ...recipes.keys(),
+      ...observations.keys(),
+      ...judgeReceipts.keys(),
+    ],
     'evidence identity',
   );
   const receiptExists = (ref: string) => sources.has(ref) || artifacts.has(ref);
   const evidenceExists = (ref: string) =>
     receiptExists(ref) || recipes.has(ref) || observations.has(ref);
+  const judgementEvidence = (ref: string) => evidenceExists(ref) || judgeReceipts.has(ref);
+  const usedReceipts = new Set<string>();
   const refs = (values: string[], exists: (id: string) => boolean) => {
     distinct(values, 'evidence reference');
     for (const ref of values) requireIntegrity(exists(ref), 'unresolved evidence reference');
@@ -495,10 +588,18 @@ export function validateBundleRecords(bundle: Bundle): void {
         judgement.rubric_digest === exp.grader.rubric_digest,
       'judgement rubric mismatch',
     );
-    const abstention =
-      judgement.kind === 'deterministic' &&
-      (technical[observation.status] || observation.status === 'canceled');
-    requireIntegrity(judgement.kind === exp.grader.mode || abstention, 'grader mode mismatch');
+    if (successor)
+      // A successor grader judges every complete answer; other rows keep deterministic labels.
+      requireIntegrity(
+        judgement.kind === (judgeable(observation) ? 'model' : 'deterministic'),
+        'successor grader mode mismatch',
+      );
+    else {
+      const abstention =
+        judgement.kind === 'deterministic' &&
+        (technical[observation.status] || observation.status === 'canceled');
+      requireIntegrity(judgement.kind === exp.grader.mode || abstention, 'grader mode mismatch');
+    }
     requireIntegrity(
       judgement.is_synthetic === observation.is_synthetic,
       'judgement provenance mismatch',
@@ -514,21 +615,45 @@ export function validateBundleRecords(bundle: Bundle): void {
         'missing semantic judge identity',
       );
       requireIntegrity(
-        judgement.judge.configuration_digest === exp.grader.configuration_digest &&
-          judgement.judge.provider === exp.grader.provider &&
-          judgement.judge.model === exp.grader.model,
+        judgement.judge.configuration_digest === grader.configuration_digest &&
+          judgement.judge.provider === grader.provider &&
+          judgement.judge.model === grader.model,
         'semantic judge configuration mismatch',
       );
-      requireIntegrity(
-        Object.values(judgement.dimensions).some((d) =>
-          d.evidence_refs.some((ref) => artifacts.has(ref)),
-        ),
-        'semantic response receipt missing',
-      );
+      if (successor) {
+        const receipts = new Set(
+          Object.values(judgement.dimensions).flatMap((d) =>
+            d.evidence_refs.filter((ref) => judgeReceipts.has(ref)),
+          ),
+        );
+        requireIntegrity(receipts.size === 1, 'semantic response receipt missing');
+        const [receipt] = receipts;
+        requireIntegrity(!usedReceipts.has(receipt!), 'shared judge receipt');
+        usedReceipts.add(receipt!);
+        requireIntegrity(
+          judgeReceipts.get(receipt!)!.is_synthetic === judgement.is_synthetic,
+          'judge receipt provenance mismatch',
+        );
+        requireIntegrity(
+          judgement.calibration_version === successor.calibration_version,
+          'successor calibration mismatch',
+        );
+      } else
+        requireIntegrity(
+          Object.values(judgement.dimensions).some((d) =>
+            d.evidence_refs.some((ref) => artifacts.has(ref)),
+          ),
+          'semantic response receipt missing',
+        );
     } else requireIntegrity(judgement.judge === null, 'unexpected model judge identity');
     for (const dimension of DIMENSIONS) {
       const value = judgement.dimensions[dimension];
-      refs(value.evidence_refs, evidenceExists);
+      refs(value.evidence_refs, judgementEvidence);
+      if (judgement.kind !== 'model')
+        requireIntegrity(
+          value.evidence_refs.every((ref) => !judgeReceipts.has(ref)),
+          'deterministic judgement cites judge receipt',
+        );
       requireIntegrity(
         (value.verdict !== 'pass' && value.verdict !== 'fail') || value.evidence_refs.length > 0,
         'unsupported conclusive judgement',
@@ -551,6 +676,13 @@ export function validateBundleRecords(bundle: Bundle): void {
       if (observation.status === 'task_budget_exhausted' && dimension === 'user_task_satisfied')
         requireIntegrity(value.verdict === 'fail', 'budget exhaustion is completion failure');
     }
+  }
+  if (successor) {
+    requireIntegrity(usedReceipts.size === judgeReceipts.size, 'orphan judge receipt');
+    requireIntegrity(
+      usedReceipts.size <= successor.max_judge_calls,
+      'successor judge call authorization exceeded',
+    );
   }
   const correctionTargets = new Set<string>();
   const eventKeys = new Map<string, string>();
@@ -747,9 +879,20 @@ function failedEnvelope(value: unknown): boolean {
   );
 }
 
-/** Complete report gate. The journal/controller separately authenticates run seals and dispatch history. */
-export async function verifyBundle(bundle: Bundle, root: string): Promise<void> {
+/**
+ * Complete report gate. The journal/controller separately authenticates run seals and dispatch history.
+ * A successor grade set's receipts are verified beneath their own `successorRoot`, never the base run.
+ */
+export async function verifyBundle(
+  bundle: Bundle,
+  root: string,
+  successorRoot?: string,
+): Promise<void> {
   validateBundleRecords(bundle);
+  requireIntegrity(
+    (bundle.successor === undefined) === (successorRoot === undefined),
+    'successor evidence root mismatch',
+  );
   const canonicalRoot = await realpath(root);
   const inputs = new Map<string, Uint8Array>();
   for (const [path, expected] of Object.entries(bundle.experiment.input_digests)) {
@@ -872,4 +1015,43 @@ export async function verifyBundle(bundle: Bundle, root: string): Promise<void> 
           !failedEnvelope(artifactBodies.get(ref)),
           'failed recipe envelope counted as success',
         );
+  const successor = bundle.successor;
+  if (!successor || successorRoot === undefined) return;
+  const judgeRoot = await realpath(successorRoot);
+  const receipts = new Map<string, unknown>();
+  for (const artifact of successor.artifacts)
+    receipts.set(
+      artifact.artifact_id,
+      parseJSON((await verifyFile(judgeRoot, artifact.path, artifact.sha256, true))!),
+    );
+  // Each receipt must be the exact request/response record of the judgement that cites it.
+  for (const judgement of bundle.judgements) {
+    if (judgement.kind !== 'model') continue;
+    const ref = Object.values(judgement.dimensions)
+      .flatMap((d) => d.evidence_refs)
+      .find((id) => receipts.has(id))!;
+    const body = receipts.get(ref);
+    requireIntegrity(
+      body && typeof body === 'object' && !Array.isArray(body),
+      'judge receipt mismatch',
+    );
+    const receipt = body as Record<string, unknown>;
+    const request = receipt.request as Record<string, unknown> | null | undefined;
+    requireIntegrity(
+      receipt.version === 'intent-lab-semantic-receipt-v1' &&
+        receipt.judgement_id === judgement.judgement_id &&
+        receipt.provider === successor.grader.provider &&
+        receipt.model === successor.grader.model &&
+        receipt.configuration_digest === successor.grader.configuration_digest &&
+        receipt.rubric_digest === successor.grader.rubric_digest &&
+        receipt.calibration_version === successor.calibration_version &&
+        receipt.calibration_status === successor.calibration_status &&
+        request !== null &&
+        typeof request === 'object' &&
+        request.observation_id === judgement.observation_id &&
+        receipt.request_digest === digest(request) &&
+        equal(receipt.usage, judgement.usage),
+      'judge receipt mismatch',
+    );
+  }
 }

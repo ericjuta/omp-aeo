@@ -14,6 +14,7 @@ import {
 import { startWizard, loadWizard, answerWizard, compileWizard } from './wizard/index.ts';
 import { replayRun, reportRun, runExperiment, recoverRun, regradeRun } from './runner.ts';
 import { compareRuns, previewExport, exportRun } from './release.ts';
+import { prepareJudge, inspectJudge, finishJudge, replayJudge } from './judge.ts';
 import {
   makeExecutors,
   importCaptures,
@@ -42,6 +43,8 @@ Other commands:
   replay --run PATH                         Offline, no inference
   recover --run PATH --action cancel --output NEW_DIRECTORY
   grade --run PATH --output NEW_DIRECTORY [--judgements captured.jsonl]
+  judge prepare --run SEALED_RUN --output NEW_DIRECTORY --max-judge-calls N --authorize
+  judge inspect|finish|replay --input JUDGE_DIRECTORY   Offline; host calls run only in tools/omp-judge.py
   compare --baseline RUN --candidate RUN [--intervention sources]
   export --run PATH --preview [--output review.json]
   export --run PATH --reviewed-manifest review.json --output NEW_DIRECTORY
@@ -92,6 +95,8 @@ export async function main(argv: string[]): Promise<void> {
       existing: { type: 'string' },
       judgement: { type: 'string' },
       outcomes: { type: 'string' },
+      'max-judge-calls': { type: 'string' },
+      authorize: { type: 'boolean' },
     },
   });
   const [command, subcommand, ...extra] = positionals;
@@ -240,6 +245,26 @@ export async function main(argv: string[]): Promise<void> {
       }
       print(await regradeRun(need('run'), need('output'), values.judgements));
       return;
+    case 'judge': {
+      if (subcommand === 'prepare') {
+        const calls = need('max-judge-calls');
+        if (!/^[1-9]\d{0,2}$/.test(calls))
+          throw new Error('--max-judge-calls must be a positive integer');
+        print(
+          await prepareJudge(need('run'), need('output'), {
+            authorize: values.authorize === true,
+            maxJudgeCalls: Number(calls),
+          }),
+        );
+        return;
+      }
+      // inspect prints the canonical plan itself: the host bridge parses stdout as the plan.
+      if (subcommand === 'inspect') print(await inspectJudge(need('input')));
+      else if (subcommand === 'finish') print(await finishJudge(need('input')));
+      else if (subcommand === 'replay') print(await replayJudge(need('input')));
+      else throw new Error('Use judge prepare, inspect, finish or replay');
+      return;
+    }
     case 'compare':
       print(await compareRuns(need('baseline'), need('candidate'), values.intervention));
       return;

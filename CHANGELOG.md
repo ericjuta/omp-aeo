@@ -1,5 +1,7 @@
 # Changelog
 
+- Add OMP-native judge-role preparation, one-shot host execution, captured semantic receipts, successor grading reports and offline replay. Preserve original runs, abstain on failures, and retain unknown cost/model-routing provenance.
+
 - Add zero-context onboarding documentation: keyless quickstart, concepts, personal projects, live-run safeguards, troubleshooting, contributing, and a public-release checklist.
 
 - Add explicitly authorized inference-only OMP reservations with independent keyless Exa request caps; retain unknown aggregate billing and fail closed on unknown request counts.

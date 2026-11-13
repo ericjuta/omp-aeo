@@ -33,6 +33,7 @@ The software is early-stage. Read the [implementation evidence](implementation.m
 | [OMP](omp.md) | Pinned Linux runtime, Docker isolation, qualification, provider configuration |
 | [Collectors](collectors.md) | Manual captures, Gemini API, Brave, Exa, secure fetching |
 | [Evidence and outcomes](evidence.md) | Grading, calibration, citations, recipes, outcome witnesses |
+| [OMP judge role](judging.md) | Authorized semantic judging, successor reports and offline replay |
 | [Provenance](provenance.md) | Source attribution and extraction boundaries |
 | [Onboarding and release checklist](onboarding/checklist.md) | Documentation coverage and remaining public-release work |
 

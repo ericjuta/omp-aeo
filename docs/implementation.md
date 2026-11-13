@@ -6,6 +6,14 @@ Imported `intent-lab-wayfinder-execplans.zip` into `docs/references/intent-lab-s
 
 The initial implementation authorized autonomous work and local commits, but not paid inference or publication. Later scoped live authorizations and private repository pushes are recorded below. They do not authorize a public release, production mutation, messages to third parties, or personal skill installation.
 
+## OMP-native semantic judging (2026-11-13)
+
+Added `judge prepare|inspect|finish|replay` and `tools/omp-judge.py`. The bridge uses OMP's native `judge_batch` role and host credential routing, not a hard-coded Clef/Clairic client. Plans bind the base seal, exact selected evidence, independent rubric, questions and separate state-count authorization. Exclusive dispatch markers prevent repeat submission. Results produce a sealed successor grade set without changing the original experiment or report.
+
+Verification: `bun run check` passed. `bun test` passed 182 tests, skipped one optional runtime test, and failed none. The full offline CLI/Python bridge smoke produced two model-graded synthetic answers and two deterministic non-answer grades. Finish and replay matched report digest `0bc1767197495faca582203a49d488f8a1f4e420e49132c260253339765f8edb`. The smoke used an explicitly labelled fake host judge, not a live OMP/provider call. Its evidence is in ignored `.intent-lab/judge-e2e-p8vIZd/`. No new paid inference, personal skill installation or publication occurred; local build verification was left to CI.
+
+Tests cover failed and malformed host results, low-confidence abstention, unknown usage, cancellation, duplicate-dispatch refusal, exact result coverage, base/plan/result/grade tampering and unchanged base replay. Receipts identify full supplied context, not model-extracted supporting passages. Actual served-model metadata and host cost estimates remain raw host evidence where supplied; routing, self-judge status and per-observation billing stay unknown. Human calibration and live judge compatibility are not established by these offline checks. See [judging](judging.md) for invocation and limits.
+
 ## Zero-context onboarding documentation (2026-11-13)
 
 Added `docs/README.md` and seven guides under `docs/onboarding/` for readers with no project history: keyless quickstart, concepts, personal projects, live-run safeguards, troubleshooting, contributing, and a release checklist. The root README links the entry point. Repository visibility remains unchanged.

@@ -149,6 +149,20 @@ export interface Report {
     search_request_cap: number;
     judge_call_cap: number;
   };
+  /** Present only when a separately sealed successor grade set replaces the frozen grader. */
+  grading_override?: {
+    source: 'successor_grade_seal';
+    base_run_seal_sha256: string;
+    plan_digest: string;
+    frozen_grader: { mode: Bundle['experiment']['grader']['mode']; configuration_digest: string };
+    grader: { mode: 'model'; provider: string; model: string; configuration_digest: string };
+    calibration_version: string;
+    calibration_status: 'proposed';
+    model_judgements: number;
+    deterministic_judgements: number;
+    judge_call_cap: number;
+    public_semantic_claims_allowed: false;
+  };
   outcomes: {
     active: number;
     succeeded: number;
@@ -536,6 +550,7 @@ export function buildReport(bundle: Bundle): Report {
   });
   const subject = costs(bundle.observations.map((o) => o.usage));
   const judge = costs(bundle.judgements.map((j) => j.usage));
+  const successor = bundle.successor;
   const superseded = new Set(
     bundle.outcomes.flatMap((o) => (o.supersedes_outcome_id ? [o.supersedes_outcome_id] : [])),
   );
@@ -660,8 +675,32 @@ export function buildReport(bundle: Bundle): Report {
       skipped_budget_slots: overall.counts.skipped_budget,
       provider_request_cap: exp.budget.max_provider_requests_total,
       search_request_cap: exp.budget.max_search_requests,
-      judge_call_cap: exp.budget.max_judge_calls,
+      judge_call_cap: successor?.max_judge_calls ?? exp.budget.max_judge_calls,
     },
+    ...(successor && {
+      grading_override: {
+        source: successor.source,
+        base_run_seal_sha256: successor.base_run_seal_sha256,
+        plan_digest: successor.plan_digest,
+        frozen_grader: {
+          mode: exp.grader.mode,
+          configuration_digest: exp.grader.configuration_digest,
+        },
+        grader: {
+          mode: 'model' as const,
+          provider: publicText(successor.grader.provider!),
+          model: publicText(successor.grader.model!),
+          configuration_digest: successor.grader.configuration_digest,
+        },
+        calibration_version: publicText(successor.calibration_version),
+        calibration_status: successor.calibration_status,
+        model_judgements: bundle.judgements.filter((j) => j.kind === 'model').length,
+        deterministic_judgements: bundle.judgements.filter((j) => j.kind === 'deterministic')
+          .length,
+        judge_call_cap: successor.max_judge_calls,
+        public_semantic_claims_allowed: false as const,
+      },
+    }),
     outcomes: {
       active: active.length,
       succeeded: active.filter((o) => o.result === 'succeeded').length,
@@ -694,6 +733,12 @@ export function buildReport(bundle: Bundle): Report {
       'Branded calibration and unsupported controls are excluded from headline task-first discovery rates.',
       'No causal before/after claim is inferred from changing conditions.',
       'Private payloads, actor keys, raw answers, local paths and secret-bearing diagnostics are withheld. Publication still requires review.',
+      ...(successor
+        ? [
+            'Semantic labels come from a separately sealed successor grade set; the frozen experiment and its grader are unchanged.',
+            'The judge identity names the configured grading route, not a verified served model. Calibration is proposed, not human-reviewed; public semantic claims are not allowed.',
+          ]
+        : []),
     ],
     sources: bundle.sources.map((s) => {
       let url: string | null = null;
@@ -822,6 +867,16 @@ export function renderReport(report: Report): string {
   for (const change of report.condition_differences)
     lines.push(
       `- ${change.baseline} → ${change.candidate}: ${change.changed_fields.join(', ') || 'no semantic condition fields changed'}. No causal uplift claim.`,
+    );
+  const override = report.grading_override;
+  if (override)
+    lines.push(
+      '',
+      '## Grading',
+      `Successor ${override.grader.mode} grade set: ${escapeMarkdown(override.grader.provider)} / ${escapeMarkdown(override.grader.model)}; config ${override.grader.configuration_digest}. The frozen ${override.frozen_grader.mode} grader (config ${override.frozen_grader.configuration_digest}) is unchanged.`,
+      `Bound to base run seal ${override.base_run_seal_sha256} and judge plan ${override.plan_digest}.`,
+      `Judgements: ${override.model_judgements} model, ${override.deterministic_judgements} deterministic; separately authorized judge-call cap: ${override.judge_call_cap}.`,
+      `Calibration: ${escapeMarkdown(override.calibration_version)} (${override.calibration_status}). Public semantic claims allowed: no.`,
     );
   lines.push('', '## Dimensional judgements');
   for (const group of report.groups) {

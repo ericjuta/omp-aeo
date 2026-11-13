@@ -37,6 +37,14 @@ The normal pilot has three task families with two phrasings each, two unsupporte
 
 Use core-generated records and deterministic code. Do not maintain a second schema in this skill. A declaration is not inspected proof. A source URL without captured content is only a pointer.
 
+## Judge a sealed run
+
+When asked for semantic grading, use the repository's [OMP judge workflow](../../../docs/judging.md), not an ad hoc model prompt. First replay the sealed observation run. Obtain separate authorization for transmitting its selected evidence and the number of judge states; subject-inference authority does not imply judge authority.
+
+Prepare with `bun run intent-lab judge prepare --run RUN --output NEW_DIRECTORY --max-judge-calls N --authorize`, then inspect the plan. In OMP Python eval, load `tools/omp-judge.py` in its own `%load` cell and call `await run_intent_lab_judge(NEW_DIRECTORY)`. This uses the configured native judge role; do not substitute a hard-coded Clef, Clairic, or chat model. Never delete the dispatch marker or resubmit an uncertain batch. Finish and replay use `judge finish|replay --input NEW_DIRECTORY` offline.
+
+Report the successor grade directory, answered and failed states, unknown billing and routing, and proposed calibration. Full-context evidence spans are not localized model-extracted support. Do not claim human calibration or public semantic accuracy.
+
 ## Respect scope
 
 The no-key route uses authored synthetic fixtures. It makes no provider calls and does not measure the user's visibility. Never copy Maple's result labels into a different project. The compiler generates project-specific templates.

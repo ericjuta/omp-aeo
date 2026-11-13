@@ -42,7 +42,9 @@ The rules are deliberately conservative:
 
 ## Optional semantic judge
 
-`judgeObservation(input)` uses an injected `SemanticAdapter`. The adapter declares provider, model, and configuration digest. Its `judge(request, signal)` function returns a structured response and usage. There is no built-in network client or automatic retry.
+The shipped [OMP judge workflow](judging.md) prepares sealed evidence, invokes OMP's native judge role from Python eval, persists successor grades, and replays them offline. It does not hard-code a provider model or install a global skill.
+
+At the core boundary, `judgeObservation(input)` uses an injected `SemanticAdapter`. The adapter declares provider, model, and configuration digest. Its `judge(request, signal)` function returns a structured response and usage. Core owns no network client or automatic retry. The OMP adapter records full-context evidence spans, not model-extracted supporting quotes; served-model metadata and unknown billing remain explicit.
 
 The caller must provide:
 

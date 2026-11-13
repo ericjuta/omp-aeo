@@ -47,7 +47,7 @@ Use `/pause` to save and stop; rerun to resume. The repository-scoped OMP operat
 - Resumable wizard, deterministic project compiler, four keyless examples.
 - Isolated pinned OMP RPC worker, neutral search/fetch tools, bounded capture and actual-runtime qualification procedures.
 - Manual consumer-capture import, Gemini Interactions/Search adapter, Brave Search, keyless Exa public MCP search, and SSRF-aware bounded document retrieval.
-- Source receipts, citation offset conversion, deterministic and evidence-linked semantic grading, 24 proposed calibration cases.
+- Source receipts, citation offset conversion, deterministic grading and [OMP-native judge-role workflow](docs/judging.md), 24 proposed calibration cases.
 - Recipe predicates, direct-entry versus discovery evidence, independently replayable production-outcome imports and correction history.
 - Paired comparisons and explicit-review, allowlisted exports. No combined AEO score or inferred conversion funnel.
 
