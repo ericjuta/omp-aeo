@@ -8,16 +8,16 @@ The user authorized autonomous implementation and local commits. No paid inferen
 
 ## Plan delivery
 
-| ExecPlan                 | Implemented surface                                                                                                      | Evidence                                                                                   |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| 00 Foundation            | Bun workspace, package boundaries, Apache provenance, canonical JSON, strict schema                                      | Type/boundary checks; canonical and schema behavioral tests                                |
-| 01 Contracts/replay      | Frozen inputs, exact slot accounting, writer leases, hash-chained journal, source seals, recovery, replay                | Controller tests; real source-CLI Maple workflow                                           |
-| 02 Wizard/compiler       | Repository operator skill, resumable checkpoints, compiler, named/brandless examples                                     | Wizard/compiler tests; local-service, portfolio and brandless CLI runs                     |
-| 03 OMP worker            | Digest-pinned executable/image, isolated cold subject, neutral tools, RPC capture, budget/cancel handling, qualification | Protocol checks and actual-runtime qualification artifacts described below                 |
-| 04 Evidence/grading      | Source receipts, offsets, complete content sweeps, deterministic/semantic grading, calibration gate                      | Evidence/content/grading tests; 24 proposed calibration cases                              |
-| 05 External observations | Original-byte manual import, Gemini wire replay/live adapter, Brave search, SSRF-aware fetch                             | Collector tests with Unicode, faults, redirects and budgets; manual import controller test |
-| 06 Recipes/outcomes      | Structured predicates, distinct discovered/direct-entry paths, attributed outcome imports, correction history            | Recipe/outcome tests; independent import replay after project deletion; verified observed attribution with a snapshotted run                     |
-| 07 Experiments/release   | Pairing, mismatch disclosures, reports, reviewed allowlisted export, corrections/withdrawal, docs/CI                     | Comparison/export tests; actual reviewed-export CLI smoke                                  |
+| ExecPlan                 | Implemented surface                                                                                                      | Evidence                                                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| 00 Foundation            | Bun workspace, package boundaries, Apache provenance, canonical JSON, strict schema                                      | Type/boundary checks; canonical and schema behavioral tests                                                                  |
+| 01 Contracts/replay      | Frozen inputs, exact slot accounting, writer leases, hash-chained journal, source seals, recovery, replay                | Controller tests; real source-CLI Maple workflow                                                                             |
+| 02 Wizard/compiler       | Repository operator skill, resumable checkpoints, compiler, named/brandless examples                                     | Wizard/compiler tests; local-service, portfolio and brandless CLI runs                                                       |
+| 03 OMP worker            | Digest-pinned executable/image, isolated cold subject, neutral tools, RPC capture, budget/cancel handling, qualification | Protocol checks and actual-runtime qualification artifacts described below                                                   |
+| 04 Evidence/grading      | Source receipts, offsets, complete content sweeps, deterministic/semantic grading, calibration gate                      | Evidence/content/grading tests; 24 proposed calibration cases                                                                |
+| 05 External observations | Original-byte manual import, Gemini wire replay/live adapter, Brave search, SSRF-aware fetch                             | Collector tests with Unicode, faults, redirects and budgets; manual import controller test                                   |
+| 06 Recipes/outcomes      | Structured predicates, distinct discovered/direct-entry paths, attributed outcome imports, correction history            | Recipe/outcome tests; independent import replay after project deletion; verified observed attribution with a snapshotted run |
+| 07 Experiments/release   | Pairing, mismatch disclosures, reports, reviewed allowlisted export, corrections/withdrawal, docs/CI                     | Comparison/export tests; actual reviewed-export CLI smoke                                                                    |
 
 ## Executed verification
 
@@ -52,6 +52,16 @@ The separate `operator-006/operator-qualification.json` proves skill discovery a
 - The 24 semantic calibration cases are proposed fixture labels, not human decisions. Human review and measured calibration remain prerequisites to public semantic accuracy claims.
 - Live Gemini/Brave/provider access and a real-domain pilot were not exercised. Offline adapter tests are not live-provider compatibility or real-site visibility measurements.
 - This is an unpublished source-checkout release. Publication, personal skill installation and external account setup remain separate authorized operations.
+
+## Corrected live experiment and offline recovery
+
+A separately authorized fresh experiment used valid pricing-source evidence and a $0.9971968 inference ceiling. It captured one cited answer (three inference requests, two search requests); the second of two planned slots was skipped because aggregate search cost remained unknown. No retries or additional inference were used during repair.
+
+Post-execution verification exposed two media defects: all artifact bytes were parsed as JSON, and Exa SSE response bytes were mislabeled as JSON. Verification now parses only JSON media, while Exa preserves the response Content-Type. Closed, unsealed journals can be recovered to a separate directory without redispatch; sealed runs still require replay. Type/dependency checks and all eight controller tests passed, including HTML integrity, tampering, and closed-journal recovery coverage.
+
+The fresh original run `run-54091b88-c37e-46e9-b504-8d14cf714657` remains unchanged. An explicit derived correction binds its original journal bytes and the captured `text/event-stream` header, replaces only the erroneous receipt media identity and references, and retains unchanged source/answer bytes. The corrected derivative was sealed at `.intent-lab/runs/exa-live-verified`; CLI replay passed. This is an offline-recovered derivative, not an uninterrupted live-run pass. Report digest: `49e1f6296649ada2060d7ccb7347de18ac86bda607837b081e60c7d232fd161a`.
+
+Read-only OpenRouter generation receipts reconciled fresh inference charges to $0.0027896, or $0.0055928 across both live runs. Billing receipts remain private in `.intent-lab/live-acceptance-billing.json`; the sealed report correctly retains unknown aggregate cost rather than substituting inference-only charges. Coverage is 1/2; semantic support and user-task completion remain inconclusive. Two completed live prompts and an uninterrupted live-to-report path are not proven.
 
 ## First live keyless-Exa compatibility smoke
 
