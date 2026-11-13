@@ -138,6 +138,7 @@ export interface Report {
   };
   budget: {
     authorized_cost: number | null;
+    cost_scope: 'all_services' | 'inference_only';
     cost_limit_kind: Bundle['experiment']['budget']['cost_limit_kind'];
     planned_attempt_cap: number;
     actual_attempts: number;
@@ -650,6 +651,7 @@ export function buildReport(bundle: Bundle): Report {
     },
     budget: {
       authorized_cost: exp.budget.max_total_cost,
+      cost_scope: exp.budget.cost_scope ?? 'all_services',
       cost_limit_kind: exp.budget.cost_limit_kind,
       planned_attempt_cap: exp.budget.max_total_attempts,
       actual_attempts: bundle.observations.length,
@@ -856,6 +858,7 @@ export function renderReport(report: Report): string {
     '## Cost and budget',
     `Actual subject: ${report.costs.subject.actual ?? 'unknown'} USD; judge: ${report.costs.judge.actual ?? 'unknown'} USD; combined: ${report.costs.actual_total ?? 'unknown'} USD.`,
     `Known actual subtotal: ${report.costs.known_actual_total}; estimated-only subtotal: ${report.costs.estimated_only_total} USD.`,
+    `Authorized ${report.budget.cost_scope} cap: ${report.budget.authorized_cost ?? 'unknown'} USD; search request cap: ${report.budget.search_request_cap}.`,
     `Attempts: ${report.budget.actual_attempts}; retries: ${report.budget.retries}; budget failures: ${report.budget.budget_failure_slots}; skipped budget: ${report.budget.skipped_budget_slots}.`,
     report.costs.note,
     '',

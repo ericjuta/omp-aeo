@@ -61,12 +61,7 @@
     "json_value": {
       "anyOf": [
         {
-          "type": [
-            "string",
-            "number",
-            "boolean",
-            "null"
-          ]
+          "type": ["string", "number", "boolean", "null"]
         },
         {
           "type": "array",
@@ -97,11 +92,7 @@
           "$ref": "#/$defs/json_value"
         },
         "basis": {
-          "enum": [
-            "operator_declared",
-            "inferred",
-            "unknown"
-          ]
+          "enum": ["operator_declared", "inferred", "unknown"]
         },
         "evidence_refs": {
           "type": "array",
@@ -112,12 +103,7 @@
           "maxItems": 10000
         }
       },
-      "required": [
-        "field",
-        "value",
-        "basis",
-        "evidence_refs"
-      ]
+      "required": ["field", "value", "basis", "evidence_refs"]
     },
     "entity": {
       "type": "object",
@@ -151,12 +137,7 @@
           "maxItems": 10000
         }
       },
-      "required": [
-        "entity_id",
-        "name",
-        "aliases",
-        "domains"
-      ]
+      "required": ["entity_id", "name", "aliases", "domains"]
     },
     "project": {
       "type": "object",
@@ -177,11 +158,7 @@
           "maxLength": 20000
         },
         "goal_mode": {
-          "enum": [
-            "publisher",
-            "personal_research",
-            "benchmark"
-          ]
+          "enum": ["publisher", "personal_research", "benchmark"]
         },
         "project_type": {
           "enum": [
@@ -250,11 +227,7 @@
           "maxItems": 10000
         },
         "data_provenance": {
-          "enum": [
-            "synthetic",
-            "operator_supplied",
-            "mixed"
-          ]
+          "enum": ["synthetic", "operator_supplied", "mixed"]
         },
         "destinations": {
           "type": "array",
@@ -263,14 +236,7 @@
             "additionalProperties": false,
             "properties": {
               "role": {
-                "enum": [
-                  "home",
-                  "docs",
-                  "contact",
-                  "signup",
-                  "proof",
-                  "other"
-                ]
+                "enum": ["home", "docs", "contact", "signup", "proof", "other"]
               },
               "url": {
                 "type": "string",
@@ -287,11 +253,7 @@
                 ]
               }
             },
-            "required": [
-              "role",
-              "url",
-              "source_ref"
-            ]
+            "required": ["role", "url", "source_ref"]
           },
           "minItems": 0,
           "maxItems": 10000
@@ -307,10 +269,7 @@
               "const": "review_required"
             }
           },
-          "required": [
-            "retain_raw_operator_transcript",
-            "export_policy"
-          ]
+          "required": ["retain_raw_operator_transcript", "export_policy"]
         },
         "adapter_refs": {
           "type": "array",
@@ -362,11 +321,7 @@
       "additionalProperties": false,
       "properties": {
         "kind": {
-          "enum": [
-            "observed_consented",
-            "paraphrase",
-            "synthetic_hypothesis"
-          ]
+          "enum": ["observed_consented", "paraphrase", "synthetic_hypothesis"]
         },
         "evidence_refs": {
           "type": "array",
@@ -377,17 +332,10 @@
           "maxItems": 10000
         },
         "demand_status": {
-          "enum": [
-            "observed",
-            "unknown"
-          ]
+          "enum": ["observed", "unknown"]
         }
       },
-      "required": [
-        "kind",
-        "evidence_refs",
-        "demand_status"
-      ]
+      "required": ["kind", "evidence_refs", "demand_status"]
     },
     "intent_case": {
       "type": "object",
@@ -417,19 +365,10 @@
           "maxLength": 20000
         },
         "cohort": {
-          "enum": [
-            "task_first",
-            "brand_calibration",
-            "unsupported_control"
-          ]
+          "enum": ["task_first", "brand_calibration", "unsupported_control"]
         },
         "partition": {
-          "enum": [
-            "exploratory",
-            "development",
-            "holdout",
-            "control"
-          ]
+          "enum": ["exploratory", "development", "holdout", "control"]
         },
         "provenance": {
           "$ref": "#/$defs/provenance"
@@ -453,12 +392,7 @@
           "maxItems": 10000
         },
         "expected_fit": {
-          "enum": [
-            "supported",
-            "unsupported",
-            "conditional",
-            "unknown"
-          ]
+          "enum": ["supported", "unsupported", "conditional", "unknown"]
         }
       },
       "required": [
@@ -521,12 +455,7 @@
           ]
         },
         "capture_status": {
-          "enum": [
-            "available",
-            "denied",
-            "unavailable",
-            "not_captured"
-          ]
+          "enum": ["available", "denied", "unavailable", "not_captured"]
         },
         "snapshot_path": {
           "anyOf": [
@@ -554,11 +483,7 @@
           "type": "boolean"
         },
         "data_provenance": {
-          "enum": [
-            "synthetic",
-            "observed",
-            "operator_supplied"
-          ]
+          "enum": ["synthetic", "observed", "operator_supplied"]
         }
       },
       "required": [
@@ -638,27 +563,13 @@
           "maxLength": 20000
         },
         "mode": {
-          "enum": [
-            "read_only",
-            "write",
-            "manual",
-            "none"
-          ]
+          "enum": ["read_only", "write", "manual", "none"]
         },
         "evidence_status": {
-          "enum": [
-            "declared",
-            "evidenced",
-            "unknown",
-            "contradicted"
-          ]
+          "enum": ["declared", "evidenced", "unknown", "contradicted"]
         },
         "evidence_scope": {
-          "enum": [
-            "fixture",
-            "public",
-            "private"
-          ]
+          "enum": ["fixture", "public", "private"]
         },
         "source_refs": {
           "type": "array",
@@ -738,12 +649,7 @@
           "maxLength": 20000
         },
         "mode": {
-          "enum": [
-            "fixture",
-            "read_only",
-            "manual",
-            "live_write"
-          ]
+          "enum": ["fixture", "read_only", "manual", "live_write"]
         },
         "host": {
           "type": "string",
@@ -810,12 +716,7 @@
               "$ref": "#/$defs/json_value"
             }
           },
-          "required": [
-            "predicate_id",
-            "version",
-            "input",
-            "expected"
-          ]
+          "required": ["predicate_id", "version", "input", "expected"]
         },
         "completion_evidence_kind": {
           "enum": [
@@ -859,18 +760,10 @@
           "$ref": "#/$defs/id"
         },
         "lane": {
-          "enum": [
-            "content_recipe",
-            "controlled_discovery",
-            "external_observation"
-          ]
+          "enum": ["content_recipe", "controlled_discovery", "external_observation"]
         },
         "mode": {
-          "enum": [
-            "fixture",
-            "live",
-            "manual"
-          ]
+          "enum": ["fixture", "live", "manual"]
         },
         "surface": {
           "type": "string",
@@ -917,24 +810,13 @@
           "maxLength": 20000
         },
         "retrieval_mode": {
-          "enum": [
-            "fixture",
-            "live_web",
-            "direct_entry",
-            "provider_grounding",
-            "manual_capture"
-          ]
+          "enum": ["fixture", "live_web", "direct_entry", "provider_grounding", "manual_capture"]
         },
         "configuration_digest": {
           "$ref": "#/$defs/sha256"
         },
         "qualification": {
-          "enum": [
-            "fixture_only",
-            "source_verified",
-            "runtime_qualified",
-            "unqualified"
-          ]
+          "enum": ["fixture_only", "source_verified", "runtime_qualified", "unqualified"]
         },
         "settings": {
           "type": "object",
@@ -989,13 +871,7 @@
           "maximum": 1000
         }
       },
-      "required": [
-        "slot_id",
-        "case_id",
-        "variant_id",
-        "condition_id",
-        "repetition"
-      ]
+      "required": ["slot_id", "case_id", "variant_id", "condition_id", "repetition"]
     },
     "budget": {
       "type": "object",
@@ -1003,6 +879,10 @@
       "properties": {
         "currency": {
           "const": "USD"
+        },
+        "cost_scope": {
+          "enum": ["all_services", "inference_only"],
+          "description": "Omitted means all_services. inference_only reserves full attempt caps and separately bounds keyless search requests; aggregate cost remains unknown."
         },
         "max_total_cost": {
           "anyOf": [
@@ -1016,12 +896,7 @@
           ]
         },
         "cost_limit_kind": {
-          "enum": [
-            "fixture_zero",
-            "provider_cap",
-            "controller_dispatch_cap",
-            "unknown"
-          ]
+          "enum": ["fixture_zero", "provider_cap", "controller_dispatch_cap", "unknown"]
         },
         "max_total_attempts": {
           "type": "integer",
@@ -1141,10 +1016,7 @@
           "$ref": "#/$defs/id"
         },
         "state": {
-          "enum": [
-            "draft",
-            "frozen"
-          ]
+          "enum": ["draft", "frozen"]
         },
         "frozen_at": {
           "anyOf": [
@@ -1191,16 +1063,10 @@
               "maximum": 10
             },
             "selection": {
-              "enum": [
-                "single_attempt",
-                "first_technically_valid"
-              ]
+              "enum": ["single_attempt", "first_technically_valid"]
             }
           },
-          "required": [
-            "max_attempts_per_slot",
-            "selection"
-          ]
+          "required": ["max_attempts_per_slot", "selection"]
         },
         "parent_experiment_id": {
           "anyOf": [
@@ -1223,11 +1089,7 @@
           ]
         },
         "data_provenance": {
-          "enum": [
-            "synthetic",
-            "operator_supplied",
-            "mixed"
-          ]
+          "enum": ["synthetic", "operator_supplied", "mixed"]
         },
         "grader": {
           "$ref": "#/$defs/grader_config"
@@ -1318,20 +1180,10 @@
           "maximum": 10000000
         },
         "offset_unit": {
-          "enum": [
-            "unicode_codepoint",
-            "utf8_byte",
-            "utf16_codeunit"
-          ]
+          "enum": ["unicode_codepoint", "utf8_byte", "utf16_codeunit"]
         }
       },
-      "required": [
-        "source_id",
-        "url",
-        "span_start",
-        "span_end",
-        "offset_unit"
-      ]
+      "required": ["source_id", "url", "span_start", "span_end", "offset_unit"]
     },
     "answer": {
       "type": "object",
@@ -1354,11 +1206,7 @@
           "maxItems": 10000
         }
       },
-      "required": [
-        "text",
-        "sha256",
-        "citations"
-      ]
+      "required": ["text", "sha256", "citations"]
     },
     "usage": {
       "type": "object",
@@ -1557,11 +1405,7 @@
                   "maxLength": 20000
                 }
               },
-              "required": [
-                "class",
-                "code",
-                "message"
-              ]
+              "required": ["class", "code", "message"]
             },
             {
               "type": "null"
@@ -1638,12 +1482,7 @@
       "additionalProperties": false,
       "properties": {
         "verdict": {
-          "enum": [
-            "pass",
-            "fail",
-            "inconclusive",
-            "not_applicable"
-          ]
+          "enum": ["pass", "fail", "inconclusive", "not_applicable"]
         },
         "reason": {
           "type": "string",
@@ -1659,11 +1498,7 @@
           "maxItems": 10000
         }
       },
-      "required": [
-        "verdict",
-        "reason",
-        "evidence_refs"
-      ]
+      "required": ["verdict", "reason", "evidence_refs"]
     },
     "judgement": {
       "type": "object",
@@ -1691,12 +1526,7 @@
           "$ref": "#/$defs/sha256"
         },
         "kind": {
-          "enum": [
-            "deterministic",
-            "human",
-            "model",
-            "fixture_annotation"
-          ]
+          "enum": ["deterministic", "human", "model", "fixture_annotation"]
         },
         "judge": {
           "anyOf": [
@@ -1718,11 +1548,7 @@
                   "$ref": "#/$defs/sha256"
                 }
               },
-              "required": [
-                "provider",
-                "model",
-                "configuration_digest"
-              ]
+              "required": ["provider", "model", "configuration_digest"]
             },
             {
               "type": "null"
@@ -1895,11 +1721,7 @@
           "maximum": 10000000
         },
         "result": {
-          "enum": [
-            "succeeded",
-            "failed",
-            "unknown"
-          ]
+          "enum": ["succeeded", "failed", "unknown"]
         },
         "evidence_kind": {
           "enum": [
@@ -1920,11 +1742,7 @@
           "maxItems": 10000
         },
         "attribution": {
-          "enum": [
-            "observed",
-            "inferred",
-            "unknown"
-          ]
+          "enum": ["observed", "inferred", "unknown"]
         },
         "attribution_basis": {
           "anyOf": [
@@ -2149,12 +1967,7 @@
       "additionalProperties": false,
       "properties": {
         "mode": {
-          "enum": [
-            "deterministic",
-            "model",
-            "human",
-            "fixture_annotation"
-          ]
+          "enum": ["deterministic", "model", "human", "fixture_annotation"]
         },
         "rubric_id": {
           "$ref": "#/$defs/id"
@@ -2259,13 +2072,7 @@
           ]
         }
       },
-      "required": [
-        "outcome_type",
-        "predicate_id",
-        "predicate_version",
-        "recipe_id",
-        "witness"
-      ]
+      "required": ["outcome_type", "predicate_id", "predicate_version", "recipe_id", "witness"]
     },
     "slot_disposition": {
       "type": "object",
@@ -2382,11 +2189,7 @@
           "$ref": "#/$defs/timestamp"
         },
         "confidentiality": {
-          "enum": [
-            "private",
-            "public_fixture",
-            "approved_export"
-          ]
+          "enum": ["private", "public_fixture", "approved_export"]
         },
         "is_synthetic": {
           "type": "boolean"
@@ -2437,10 +2240,7 @@
           }
         },
         "state": {
-          "enum": [
-            "partial",
-            "complete"
-          ]
+          "enum": ["partial", "complete"]
         },
         "created_at": {
           "$ref": "#/$defs/timestamp"

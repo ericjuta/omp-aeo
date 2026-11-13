@@ -490,6 +490,20 @@ async function authorize(
     throw new Error(
       'Authorization does not cover frozen condition, destinations, budget or privileges',
     );
+  if ((a.cost_scope ?? 'all_services') !== (experiment.budget.cost_scope ?? 'all_services'))
+    throw new Error('Authorization does not cover cost scope');
+  if (
+    experiment.budget.cost_scope === 'inference_only' &&
+    (condition.adapter !== 'omp_rpc' ||
+      condition.mode !== 'live' ||
+      condition.settings.search_provider !== 'exa_public_mcp' ||
+      experiment.budget.max_judge_calls !== 0 ||
+      typeof condition.settings.max_attempt_cost_usd !== 'number' ||
+      typeof condition.settings.max_cost_usd !== 'number' ||
+      condition.settings.max_cost_usd <= 0 ||
+      condition.settings.max_cost_usd > condition.settings.max_attempt_cost_usd)
+  )
+    throw new Error('Inference-only budget requires bounded OMP and keyless Exa without judges');
   if (
     a.cost_limit_kind !== experiment.budget.cost_limit_kind ||
     typeof a.max_provider_requests !== 'number' ||
@@ -637,6 +651,9 @@ export async function runExperiment(
           },
         });
         dispatched++;
+        // Retain the full inference reservation, including failed/uncertain attempts.
+        // Unknown search billing is not a dollar charge and is never substituted with zero.
+        if (exp.budget.cost_scope === 'inference_only') cost += Number(bound);
         let result: ExecutionResult;
         if (condition.mode === 'fixture') {
           const template = templates.find(
@@ -737,13 +754,15 @@ export async function runExperiment(
         attempts.push(observation);
         providerRequests += observation.usage.provider_requests ?? 0;
         searchRequests += observation.usage.search_requests ?? 0;
-        cost +=
-          observation.usage.observed_total_cost ?? observation.usage.estimated_total_cost ?? 0;
+        if (exp.budget.cost_scope !== 'inference_only')
+          cost +=
+            observation.usage.observed_total_cost ?? observation.usage.estimated_total_cost ?? 0;
         if (
           condition.mode === 'live' &&
           (observation.usage.provider_requests === null ||
             observation.usage.search_requests === null ||
-            (observation.usage.observed_total_cost === null &&
+            (exp.budget.cost_scope !== 'inference_only' &&
+              observation.usage.observed_total_cost === null &&
               observation.usage.estimated_total_cost === null))
         )
           unknownExposure = true;

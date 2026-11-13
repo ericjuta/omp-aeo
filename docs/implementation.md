@@ -63,6 +63,14 @@ The fresh original run `run-54091b88-c37e-46e9-b504-8d14cf714657` remains unchan
 
 Read-only OpenRouter generation receipts reconciled fresh inference charges to $0.0027896, or $0.0055928 across both live runs. Billing receipts remain private in `.intent-lab/live-acceptance-billing.json`; the sealed report correctly retains unknown aggregate cost rather than substituting inference-only charges. Coverage is 1/2; semantic support and user-task completion remain inconclusive. Two completed live prompts and an uninterrupted live-to-report path are not proven.
 
+## Scoped inference budget proof (2026-11-13)
+
+Added frozen `budget.cost_scope: inference_only`, requiring identical authorization and bounded live OMP with keyless Exa, no judges. Full per-attempt inference reservations are retained even for failures; keyless searches have an independent request cap. Missing request counts still stop dispatch. Aggregate billing remains unknown. Six offline policy scenarios and eight controller regressions passed; TypeScript and package boundaries passed.
+
+A fresh two-slot experiment dispatched both prompts, with zero budget skips and zero retries. One answer completed; the second ended with `PROVIDER_TRANSPORT_ERROR`. Repeated tool evidence exposed duplicate receipt references; the CLI now deduplicates reference IDs without deleting underlying receipts. The original run is unchanged at `.intent-lab/runs/exa-scoped-acceptance`. A separate correction records the original journal hash and exact reference-list change; offline recovery at `.intent-lab/runs/exa-scoped-verified` sealed and replayed with matching report digest `905576748c9a3a16d6a279149a651bc4e3abc15e9b91d93a9b9694c01c447f97`.
+
+Read-only OpenRouter billing reconciliation for all five captured generations returned **$0.0039308** for this run and **$0.0095236** cumulative inference across the live proofs. Private billing evidence remains outside Git. Search billing is still unknown. This proves scoped dispatch and offline replay, not two successful answers or an uninterrupted live-to-report path. The provider failure was not retried.
+
 ## First live keyless-Exa compatibility smoke
 
 With explicit $1 authority, one `openai/gpt-4.1-mini` attempt completed through the isolated OMP worker: three inference requests, two keyless Exa MCP searches, public documentation retrieval, and a cited answer. The second planned prompt was skipped because aggregate search cost remained unknown; no paid retry was made. OpenRouter's read-only generation receipts report $0.0028032 total inference charges. Keyless Exa supplied no billing receipt; unknown search cost is not recorded as zero.

@@ -363,9 +363,11 @@ export async function makeExecutors(
         ...result.observation,
         answer: answer ? { ...answer, citations } : null,
         receipt_refs: [
-          ...result.observation.receipt_refs,
-          ...captured.map((a) => a.receipt.artifact_id),
-          ...sources.map((s) => s.source_id),
+          ...new Set([
+            ...result.observation.receipt_refs,
+            ...captured.map((a) => a.receipt.artifact_id),
+            ...sources.map((s) => s.source_id),
+          ]),
         ],
       };
       return { observation, artifacts: [...artifacts, ...captured], sources };

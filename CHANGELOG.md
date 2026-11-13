@@ -1,5 +1,7 @@
 # Changelog
 
+- Add explicitly authorized inference-only OMP reservations with independent keyless Exa request caps; retain unknown aggregate billing and fail closed on unknown request counts.
+
 - Added bounded keyless Exa public MCP retrieval for controlled OMP experiments, with explicit frozen provider selection, raw receipts, and no paid fallback or retries.
 - Preserve Exa response media types, verify non-JSON evidence without JSON decoding, and recover closed unsealed journals offline without redispatch.
 

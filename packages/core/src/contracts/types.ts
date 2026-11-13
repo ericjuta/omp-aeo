@@ -275,6 +275,10 @@ export interface Slot {
 }
 export interface Budget {
   currency: 'USD';
+  /**
+   * Omitted means all_services. inference_only reserves full attempt caps and separately bounds keyless search requests; aggregate cost remains unknown.
+   */
+  cost_scope?: 'all_services' | 'inference_only';
   max_total_cost: number | null;
   cost_limit_kind: 'fixture_zero' | 'provider_cap' | 'controller_dispatch_cap' | 'unknown';
   max_total_attempts: number;
